@@ -66,8 +66,6 @@ export function AboutIntroSection() {
                   <img
                     src={portraitFallback}
                     alt="Portrait of Shubham Maurya wearing glasses and a rust-orange t-shirt against a dark background"
-                    width={2048}
-                    height={2048}
                     loading="lazy"
                     decoding="async"
                     className="aspect-[4/3] w-full object-cover object-top"
