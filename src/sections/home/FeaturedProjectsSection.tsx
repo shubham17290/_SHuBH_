@@ -15,11 +15,12 @@ const sectionLinkClassName =
 /**
  * Home featured-projects preview (Phase 05-C).
  * Reads exclusively from the typed projects registry and shows only
- * entries flagged `featured`. The registry is intentionally empty in
- * this phase, so a tasteful empty state renders — nothing is invented.
+ * entries flagged `featured`, in registry order (up to four — the
+ * flagship set added in Phase 14). A tasteful empty state renders
+ * while no featured entries exist — nothing is invented.
  */
 export function FeaturedProjectsSection() {
-  const featured = projects.filter((project) => project.featured).slice(0, 3);
+  const featured = projects.filter((project) => project.featured).slice(0, 4);
 
   return (
     <Section spacing="lg" containerSize="xl" aria-labelledby="featured-projects-heading">
@@ -56,7 +57,7 @@ export function FeaturedProjectsSection() {
           </Card>
         </FadeIn>
       ) : (
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {featured.map((project, index) => (
             <li key={project.id}>
               <FadeIn delay={index * 0.08} className="h-full">
