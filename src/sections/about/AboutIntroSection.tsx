@@ -1,6 +1,9 @@
 import { Section } from '../../components/layout/Section';
 import { Card } from '../../components/ui/Card';
 import { FadeIn } from '../home/FadeIn';
+import portraitFallback from '../../assets/shubham_1.png';
+import portrait640 from '../../assets/shubham_1-640.webp';
+import portrait1024 from '../../assets/shubham_1-1024.webp';
 
 const facts = [
   { label: 'Name', value: 'Shubham Maurya' },
@@ -13,8 +16,11 @@ const facts = [
 ] as const;
 
 /**
- * About introduction (Phase 06-A): professional identity plus a factual
- * at-a-glance card. Every value shown was provided/verified for this
+ * About introduction (Phase 06-A; portrait added in Phase 14.1):
+ * professional identity plus a factual at-a-glance card. The portrait
+ * (`src/assets/shubham_1.png`, shown via responsive WebP derivatives
+ * with the original PNG as fallback) sits above the card in the same
+ * visual column. Every value shown was provided/verified for this
  * portfolio — no employer, dates, grades, or metrics are asserted.
  */
 export function AboutIntroSection() {
@@ -49,26 +55,46 @@ export function AboutIntroSection() {
         <FadeIn delay={0.15} className="lg:col-span-5">
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
             <div aria-hidden="true" className="ds-glow absolute inset-0" />
-            <Card variant="elevated" padding="lg" className="relative z-raised">
-              <h2 className="font-mono text-overline text-accent uppercase">
-                At a glance
-              </h2>
-              <dl className="mt-4">
-                {facts.map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="flex items-baseline justify-between gap-6 border-b border-line/60 py-3.5 last:border-b-0 last:pb-0"
-                  >
-                    <dt className="shrink-0 font-mono text-caption tracking-[0.14em] text-foreground-secondary uppercase">
-                      {fact.label}
-                    </dt>
-                    <dd className="text-right font-medium text-foreground-primary">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Card>
+            <div className="relative z-raised space-y-6">
+              <Card variant="elevated" padding="none" className="overflow-hidden">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet={`${portrait640} 640w, ${portrait1024} 1024w`}
+                    sizes="(min-width: 1024px) 480px, (max-width: 640px) calc(100vw - 2.5rem), 576px"
+                  />
+                  <img
+                    src={portraitFallback}
+                    alt="Portrait of Shubham Maurya wearing glasses and a rust-orange t-shirt against a dark background"
+                    width={2048}
+                    height={2048}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover object-top"
+                  />
+                </picture>
+              </Card>
+              <Card variant="elevated" padding="lg">
+                <h2 className="font-mono text-overline text-accent uppercase">
+                  At a glance
+                </h2>
+                <dl className="mt-4">
+                  {facts.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="flex items-baseline justify-between gap-6 border-b border-line/60 py-3.5 last:border-b-0 last:pb-0"
+                    >
+                      <dt className="shrink-0 font-mono text-caption tracking-[0.14em] text-foreground-secondary uppercase">
+                        {fact.label}
+                      </dt>
+                      <dd className="text-right font-medium text-foreground-primary">
+                        {fact.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Card>
+            </div>
           </div>
         </FadeIn>
       </div>

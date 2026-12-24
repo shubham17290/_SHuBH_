@@ -7,6 +7,86 @@ import type { Project } from '../types';
  */
 export const projects: readonly Project[] = [
   {
+    id: 'prepforge',
+    slug: 'prepforge',
+    title: 'PREPForge',
+    summary:
+      'A GATE CS practice platform designed to support structured question practice, assessment and performance tracking.',
+    description:
+      'Server-side grading against versioned question snapshots, timed practice sessions, performance analytics, notes and bookmarks, and an administrative question-review workflow.',
+    category: 'Full-Stack Development',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'PostgreSQL',
+      'Prisma',
+    ],
+    status: 'in-progress',
+    featured: true,
+  },
+  {
+    id: 'quest',
+    slug: 'quest',
+    title: 'Quest',
+    summary:
+      'A productivity and study companion designed to help users organize learning activities and manage their study workflow.',
+    description:
+      'A study dashboard combining Pomodoro timing, to-do lists, study planning, flashcards, quizzes, goal and progress tracking, study groups, and AI chat assistance.',
+    category: 'Full-Stack Development',
+    stack: [
+      'Vue 3',
+      'Vuetify',
+      'Vuex',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'JWT',
+      'Gemini API',
+    ],
+    status: 'in-progress',
+    featured: true,
+  },
+  {
+    id: 'chronosmatch',
+    slug: 'chronosmatch',
+    title: 'ChronosMatch',
+    summary:
+      'A high-frequency trading matching engine simulation focused on order matching and exchange-style processing.',
+    description:
+      'A pure-Python limit-order book with price-time priority, partial fills, a zero-copy binary wire format, a TCP gateway with read-only HTTP observability, and trade persistence with snapshot recovery and benchmarks.',
+    category: 'Systems Engineering',
+    stack: ['Python', 'asyncio', 'FastAPI', 'Redis', 'pytest'],
+    status: 'in-progress',
+    featured: true,
+  },
+  {
+    id: 'fitxguide',
+    slug: 'fitxguide',
+    title: 'FitXGuide',
+    summary:
+      'A fitness and sports application designed to support fitness-related workflows and user activities.',
+    description:
+      'Next.js frontend for activities, workouts, training plans, and progress tracking, backed by an Express/TypeScript API with authenticated sessions and incremental cloud state sync.',
+    category: 'Full-Stack Development',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'PostgreSQL',
+      'Drizzle ORM',
+      'Zod',
+    ],
+    status: 'in-progress',
+    featured: true,
+  },
+  {
     id: 'newsguard-ai',
     slug: 'newsguard-ai',
     title: 'NewsGuard AI',
