@@ -1,0 +1,9 @@
+export { HomePage } from './HomePage';
+export { AboutPage } from './AboutPage';
+export { SkillsPage } from './SkillsPage';
+export { ProjectsPage } from './ProjectsPage';
+export { ExperiencePage } from './ExperiencePage';
+export { JournalPage } from './JournalPage';
+export { GithubPage } from './GithubPage';
+export { ContactPage } from './ContactPage';
+export { NotFoundPage } from './NotFoundPage';

@@ -1,0 +1,133 @@
+import { Briefcase, Check } from 'lucide-react';
+
+import { PageSectionHeading } from '../../components/common/PageSectionHeading';
+import { experience } from '../../data/experience';
+import { formatMonthYear } from '../../lib/dates';
+import { Section } from '../../components/layout/Section';
+import { Badge } from '../../components/ui/Badge';
+import { Card } from '../../components/ui/Card';
+import { FadeIn } from '../home/FadeIn';
+
+/**
+ * Experience timeline (Phase 08-B).
+ * Renders registry entries in registry order as a semantic ordered
+ * timeline. Every optional field (location, employment type,
+ * highlights, technologies) is shown only when present — with an
+ * empty registry a designed empty state replaces the timeline and
+ * no employers, dates, or responsibilities are invented.
+ */
+export function ExperienceTimelineSection() {
+  return (
+    <Section
+      variant="secondary"
+      spacing="md"
+      containerSize="lg"
+      aria-labelledby="experience-timeline-heading"
+    >
+      <FadeIn>
+        <PageSectionHeading
+          eyebrow="01 — Experience"
+          title="Professional experience"
+          headingId="experience-timeline-heading"
+          description="Roles and organizations in the order they are recorded in the experience registry, most recent first as entries are added."
+        />
+      </FadeIn>
+
+      {experience.length === 0 ? (
+        <FadeIn delay={0.1} className="mt-12">
+          <Card variant="outline" padding="lg" className="border-dashed">
+            <span className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-card text-accent">
+              <Briefcase aria-hidden="true" className="size-5" />
+            </span>
+            <h3 className="mt-5 text-h3">No experience entries yet</h3>
+            <p className="mt-3 max-w-2xl text-foreground-secondary">
+              This timeline is wired to the experience registry, which
+              currently has no entries. Verified roles — with their
+              organizations, dates, responsibilities, and technologies —
+              will appear here as they are added. Nothing has been
+              filled in on speculation.
+            </p>
+          </Card>
+        </FadeIn>
+      ) : (
+        <FadeIn delay={0.1} className="mt-12">
+          <ol className="relative space-y-12">
+            <span
+              aria-hidden="true"
+              className="absolute bottom-2 left-[5px] top-2 w-px bg-line"
+            />
+            {experience.map((entry) => (
+              <li key={entry.id} className="relative pl-10 sm:pl-14">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-2 flex size-[11px] items-center justify-center rounded-full border border-accent/70 bg-background"
+                >
+                  <span className="size-1.5 rounded-full bg-accent" />
+                </span>
+
+                <p className="font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
+                  <time dateTime={entry.startDate}>
+                    {formatMonthYear(entry.startDate)}
+                  </time>
+                  {' — '}
+                  {entry.endDate ? (
+                    <time dateTime={entry.endDate}>
+                      {formatMonthYear(entry.endDate)}
+                    </time>
+                  ) : (
+                    'Present'
+                  )}
+                  {entry.location && <> · {entry.location}</>}
+                  {entry.employmentType && <> · {entry.employmentType}</>}
+                </p>
+
+                <h3 className="mt-2.5 text-h3">{entry.role}</h3>
+                <p className="mt-1.5 font-semibold text-accent">{entry.company}</p>
+                <p className="mt-3 max-w-3xl text-foreground-secondary">{entry.summary}</p>
+
+                {entry.highlights && entry.highlights.length > 0 && (
+                  <>
+                    <h4 className="mt-6 font-mono text-overline text-foreground-secondary uppercase">
+                      Responsibilities &amp; highlights
+                    </h4>
+                    <ul className="mt-3 space-y-2">
+                      {entry.highlights.map((highlight) => (
+                        <li key={highlight} className="flex gap-2.5">
+                          <Check
+                            aria-hidden="true"
+                            className="mt-1 size-4 shrink-0 text-accent"
+                          />
+                          <span className="text-foreground-secondary">{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+
+                {entry.technologies && entry.technologies.length > 0 && (
+                  <>
+                    <h4 className="mt-6 font-mono text-overline text-foreground-secondary uppercase">
+                      Technologies
+                    </h4>
+                    <ul
+                      className="mt-3 flex flex-wrap gap-2"
+                      aria-label={`${entry.role} technologies`}
+                    >
+                      {entry.technologies.map((tech) => (
+                        <li key={tech}>
+                          <Badge variant="muted" size="sm">
+                            {tech}
+                          </Badge>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+        </FadeIn>
+      )}
+    </Section>
+  );
+}
