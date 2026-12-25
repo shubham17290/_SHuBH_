@@ -1,4 +1,8 @@
 import { GraduationCap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+import { ROUTES } from '../../app/routes';
+import { getButtonClassName } from '../../components/ui/buttonStyles';
 
 import { PageSectionHeading } from '../../components/common/PageSectionHeading';
 import { education } from '../../data/education';
@@ -24,7 +28,7 @@ export function EducationSection() {
           eyebrow="02 — Education"
           title="Education"
           headingId="education-heading"
-          description="My background is in Computer Science and Engineering (B.Tech). Formal programme details are listed below as they are added to the registry."
+          description="My background is in Computer Science and Engineering (B.Tech) — the foundations behind the problem-solving and systems work on this site."
         />
       </FadeIn>
 
@@ -34,12 +38,16 @@ export function EducationSection() {
             <span className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-card text-accent">
               <GraduationCap aria-hidden="true" className="size-5" />
             </span>
-            <h3 className="mt-5 text-h3">Education details coming soon</h3>
+            <h3 className="mt-5 text-h3">B.Tech — Computer Science &amp; Engineering</h3>
             <p className="mt-3 max-w-2xl text-foreground-secondary">
-              This section is wired to the education registry. Verified
-              institution, programme, and date details will appear here
-              once they are added — nothing has been assumed or filled in
-              on speculation.
+              My formal background is in Computer Science and Engineering.
+              The projects on this site are where that foundation gets
+              put to work — take a look at what has been built with it.
+            </p>
+            <p className="mt-6">
+              <Link to={ROUTES.projects} className={getButtonClassName('outline', 'md')}>
+                View projects
+              </Link>
             </p>
           </Card>
         </FadeIn>
@@ -53,17 +61,22 @@ export function EducationSection() {
               >
                 <div className="max-w-2xl">
                   <h3 className="text-h4">{entry.qualification}</h3>
-                  <p className="mt-1 font-medium text-foreground-primary">
-                    {entry.institution}
-                    {entry.fieldOfStudy ? ` — ${entry.fieldOfStudy}` : ''}
-                  </p>
+                  {(entry.institution || entry.fieldOfStudy) && (
+                    <p className="mt-1 font-medium text-foreground-primary">
+                      {entry.institution}
+                      {entry.institution && entry.fieldOfStudy ? ` — ${entry.fieldOfStudy}` : ''}
+                      {!entry.institution && entry.fieldOfStudy}
+                    </p>
+                  )}
                   {entry.description && (
                     <p className="mt-2 text-foreground-secondary">{entry.description}</p>
                   )}
                 </div>
-                <p className="shrink-0 font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
-                  {formatDateRange(entry.startDate, entry.endDate)}
-                </p>
+                {entry.startDate && (
+                  <p className="shrink-0 font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
+                    {formatDateRange(entry.startDate, entry.endDate ?? null)}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
