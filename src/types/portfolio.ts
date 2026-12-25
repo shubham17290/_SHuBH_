@@ -77,13 +77,14 @@ export interface ExperienceItem {
 
 export interface EducationItem {
   id: string;
-  institution: string;
+  /** Omitted when no institution name has been provided/verified. */
+  institution?: string;
   qualification: string;
   fieldOfStudy?: string;
-  /** ISO date (YYYY-MM-DD) */
-  startDate: string;
-  /** ISO date, or null while in progress */
-  endDate: string | null;
+  /** ISO date (YYYY-MM-DD); omitted when not provided. */
+  startDate?: string;
+  /** ISO date, null while in progress; omitted when not provided. */
+  endDate?: string | null;
   description?: string;
 }
 
