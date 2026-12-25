@@ -13,7 +13,7 @@ import { FadeIn } from '../home/FadeIn';
  */
 export function GithubHeaderSection() {
   return (
-    <Section spacing="lg" containerSize="xl" aria-labelledby="github-title">
+    <Section spacing="md" containerSize="xl" aria-labelledby="github-title">
       <FadeIn className="max-w-3xl">
         <p className="flex items-center gap-3 font-mono text-overline text-accent uppercase">
           <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
@@ -23,7 +23,7 @@ export function GithubHeaderSection() {
           id="github-title"
           className="mt-6 text-display [overflow-wrap:anywhere]"
         >
-          <span className="text-accent">@</span>
+          <span className="align-top text-[0.45em] text-accent">@</span>
           {githubProfile.username}
         </h1>
         <p className="mt-6 text-body-lg text-foreground-secondary">
@@ -38,7 +38,7 @@ export function GithubHeaderSection() {
             target="_blank"
             rel="noreferrer"
             aria-label={`View the GitHub profile of ${githubProfile.username} (opens in new tab)`}
-            className={getButtonClassName('primary', 'lg')}
+            className={`${getButtonClassName('primary', 'lg')} w-full sm:w-auto`}
           >
             <Github aria-hidden="true" className="size-5" />
             View GitHub profile
