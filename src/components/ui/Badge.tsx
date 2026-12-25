@@ -20,7 +20,7 @@ const variantStyles: Record<BadgeVariant, string> = {
 };
 
 const sizeStyles: Record<BadgeSize, string> = {
-  sm: 'px-2.5 py-1 text-[0.65rem]',
+  sm: 'px-2.5 py-1 text-xs',
   md: 'px-3 py-1.5 text-caption',
 };
 
