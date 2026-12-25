@@ -3,6 +3,7 @@ import { useRoutes, type RouteObject } from 'react-router-dom';
 
 import { AppLayout } from '../components/layout/AppLayout';
 import { Section } from '../components/layout/Section';
+import { ErrorBoundary } from './ErrorBoundary';
 import { ROUTES } from './routes';
 
 import { HomePage } from '../pages/HomePage';
@@ -71,5 +72,12 @@ function PageLoadingFallback() {
 }
 
 export function AppRouter() {
-  return <Suspense fallback={<PageLoadingFallback />}>{useRoutes(routes)}</Suspense>;
+  return (
+    // Boundary sits above Suspense so a failed lazy-chunk fetch (stale
+    // deploy) or any page render error gets a recoverable fallback
+    // instead of a blank page or a stuck "Loading…" screen.
+    <ErrorBoundary>
+      <Suspense fallback={<PageLoadingFallback />}>{useRoutes(routes)}</Suspense>
+    </ErrorBoundary>
+  );
 }

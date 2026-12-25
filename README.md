@@ -7,12 +7,15 @@ and layout.
 
 > **Current status — Phase 12 (Final QA & Deployment Preparation):**
 > All eight pages are implemented and production-verified (clean
-> `npm ci`, typecheck, lint, build, audit all green; all routes and
-> SPA deep-linking verified against the production build). A minimal
-> `vercel.json` provides the SPA rewrite and baseline security
-> headers. The site has **not** been deployed — see Deployment below.
-> Content registries remain intentionally empty until verified
-> details are supplied.
+> `npm ci`, typecheck, lint, unit tests, build, audit — all green; the
+> same suite runs in CI on GitHub). All routes and SPA deep-linking
+> are verified against the production build. `vercel.json` provides
+> the SPA rewrite and security headers (CSP with no third-party
+> origins — fonts are self-hosted). The site has **not** been
+> deployed — see Deployment below. The projects, skills, education
+> and contact registries are populated with verified entries; the
+> experience and journal registries stay intentionally empty until
+> verified details are supplied.
 
 ## Technology Stack
 
@@ -25,6 +28,9 @@ and layout.
 | Routing          | React Router 7                          |
 | Animation        | Framer Motion 11                        |
 | Icons            | Lucide React                            |
+| Fonts            | Self-hosted via Fontsource (Fraunces Variable, Inter, JetBrains Mono) |
+| Testing          | Vitest (unit tests colocated with sources) |
+| CI               | GitHub Actions (typecheck, lint, tests, build) |
 | Linting          | ESLint 9 (flat config) + typescript-eslint |
 
 No backend, database, or UI component framework is used.
@@ -80,8 +86,20 @@ headers — no other configuration is required.
    `/about`, `/skills`, `/projects`, `/experience`, `/journal`,
    `/github`, `/contact` — each must load the app, not a 404.
 6. Custom domain later: Project → Settings → Domains, follow the
-   DNS instructions for your registrar, then add the verified domain
-   to `og:url`/canonical metadata in `index.html`.
+   DNS instructions for your registrar, then set the domain as
+   `VITE_SITE_URL` (step 7) — no code change is needed.
+7. **Canonical/SEO metadata (recommended):** after the first deploy
+   assigns your URL (e.g. `https://shubham-portfolio.vercel.app`),
+   add `VITE_SITE_URL=https://shubham-portfolio.vercel.app` (or your
+   custom domain, no trailing slash) under Project → Settings →
+   Environment Variables (Production + Preview) and redeploy. The app
+   then emits a per-route `<link rel="canonical">` plus `og:url`, and
+   sends absolute `og:image` / `twitter:image` URLs to social
+   crawlers (which do not resolve site-relative image URLs). The same
+   variable makes each build generate `sitemap.xml` (all real routes,
+   derived from the central routes registry) and append a `Sitemap:`
+   line to `robots.txt`. See `.env.example`. Until it is set, no
+   absolute URL is emitted anywhere.
 
 ## Other Scripts
 
@@ -89,17 +107,34 @@ headers — no other configuration is required.
 | --------------------- | --------------------------------- |
 | `npm run typecheck`   | Run strict TypeScript compilation |
 | `npm run lint`        | Run ESLint over the project       |
+| `npm test`            | Run the Vitest unit tests once    |
+| `npm run test:watch`  | Run the unit tests in watch mode  |
+
+## Testing
+
+Unit tests run with Vitest. Test files are colocated with the modules
+they cover (`*.test.ts` next to the source) and cover the pure logic
+layers: class-name composition (`lib/utils`), date formatting
+(`lib/dates`), site-URL handling (`lib/site`), sitemap generation
+(`lib/sitemap`), project/journal filtering and GitHub-repository
+derivation. GitHub Actions runs the same verification suite on every
+push and pull request (`.github/workflows/ci.yml`): typecheck, lint,
+unit tests and a production build.
 
 ## Project Structure
 
 ```text
 shubham-portfolio/
+├── .github/
+│   └── workflows/
+│       └── ci.yml            typecheck, lint, tests, build on push/PR
 ├── public/
 │   ├── images/
 │   ├── projects/
+│   ├── robots.txt
 │   └── favicon.svg
 ├── src/
-│   ├── app/                  composition root, providers, central router
+│   ├── app/                  composition root, providers, central router, error boundary
 │   │   ├── App.tsx
 │   │   ├── router.tsx
 │   │   ├── routes.ts         single source of truth for every URL
@@ -114,18 +149,19 @@ shubham-portfolio/
 │   ├── sections/             home/, about/, skills/, projects/, experience/, journal/, github/, contact/
 │   ├── data/                 typed static registries (content later)
 │   ├── hooks/
-│   ├── lib/                  utilities (cx, shared date formatting)
+│   ├── lib/                  utilities (cx, date formatting, site URL, sitemap) with colocated *.test.ts unit tests
 │   ├── styles/               tokens.css, backgrounds.css
 │   ├── types/                portfolio content type definitions
-│   ├── main.tsx              initialization only (mount + styles)
+│   ├── main.tsx              initialization only (fonts + mount + styles)
 │   └── index.css
 ├── index.html
 ├── package.json
 ├── tsconfig.json
-├── vite.config.ts
+├── vite.config.ts            dev-server posture + sitemap/robots build plugin
 ├── tailwind.config.ts
 ├── postcss.config.js
 ├── eslint.config.js
+├── vercel.json               SPA rewrite, security headers, asset caching
 ├── .gitignore
 └── README.md
 ```
