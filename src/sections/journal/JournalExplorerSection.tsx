@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import { NotebookPen } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+import { ROUTES } from '../../app/routes';
+import { getButtonClassName } from '../../components/ui/buttonStyles';
 
 import { PageSectionHeading } from '../../components/common/PageSectionHeading';
 import { journalEntries } from '../../data/journal';
@@ -42,7 +46,7 @@ export function JournalExplorerSection() {
           eyebrow="01 — Entries"
           title="Journal entries"
           headingId="journal-entries-heading"
-          description="Published notes in registry order. Filter by topic to narrow the list — the available topics are derived from the entries themselves."
+          description="Published notes, newest first. Filter by topic to narrow the list."
         />
       </FadeIn>
 
@@ -52,12 +56,17 @@ export function JournalExplorerSection() {
             <span className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-card text-accent">
               <NotebookPen aria-hidden="true" className="size-5" />
             </span>
-            <h3 className="mt-5 text-h3">No journal entries yet</h3>
+            <h3 className="mt-5 text-h3">Notes are on their way</h3>
             <p className="mt-3 max-w-2xl text-foreground-secondary">
-              This journal is wired to the journal registry, which
-              currently has no published entries. Notes on engineering
-              practice will appear here as they are written and added —
-              nothing has been filled in on speculation.
+              This is where engineering notes — lessons from building,
+              trade-offs worth remembering, techniques that held up —
+              will be published. Until then, the projects themselves
+              tell the story.
+            </p>
+            <p className="mt-6">
+              <Link to={ROUTES.projects} className={getButtonClassName('primary', 'md')}>
+                Explore the projects
+              </Link>
             </p>
           </Card>
         </FadeIn>
@@ -88,7 +97,13 @@ export function JournalExplorerSection() {
                     aria-pressed={activeTag === tag}
                     onClick={() => setActiveTag(tag)}
                   >
-                    {tag}
+                    {tag} (
+                    {
+                      visible.filter((entry) =>
+                        entry.tags.some((entryTag) => entryTag.trim() === tag),
+                      ).length
+                    }
+                    )
                   </Button>
                 ))}
               </div>
