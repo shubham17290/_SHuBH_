@@ -1,4 +1,8 @@
 import { Braces } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+import { ROUTES } from '../../app/routes';
+import { getButtonClassName } from '../../components/ui/buttonStyles';
 
 import { PageSectionHeading } from '../../components/common/PageSectionHeading';
 import { skillCategories, skills } from '../../data/skills';
@@ -36,10 +40,10 @@ export function SkillCategoriesSection() {
     >
       <FadeIn>
         <PageSectionHeading
-          eyebrow="Registry — by category"
+          eyebrow="01 — Toolkit"
           title="By category"
           headingId="skill-categories-heading"
-          description="Skills are organised by the categories defined in the skills registry, so the page always reflects the underlying data — nothing more, nothing less."
+          description="Grouped by the kind of work each technology does in the projects — interfaces, servers, data stores, models and tooling."
         />
       </FadeIn>
 
@@ -49,12 +53,16 @@ export function SkillCategoriesSection() {
             <span className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-card text-accent">
               <Braces aria-hidden="true" className="size-5" />
             </span>
-            <h3 className="mt-5 text-h3">Skills registry coming soon</h3>
+            <h3 className="mt-5 text-h3">See the technologies in use</h3>
             <p className="mt-3 max-w-2xl text-foreground-secondary">
-              This page is wired to the skills and categories registries,
-              which are currently empty. Categorised technologies will
-              appear here as verified entries are added — no skills,
-              levels, or categories have been assumed in the meantime.
+              Every technology on this page comes from a live project —
+              head to the project list to see each stack in action, with
+              source code and live demos where available.
+            </p>
+            <p className="mt-6">
+              <Link to={ROUTES.projects} className={getButtonClassName('outline', 'md')}>
+                View projects
+              </Link>
             </p>
           </Card>
         </FadeIn>
@@ -64,7 +72,7 @@ export function SkillCategoriesSection() {
             <li key={group.id}>
               <FadeIn delay={index * 0.06} className="h-full">
                 <Card variant="default" padding="lg" className="h-full">
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <h3 className="text-h4">{group.name}</h3>
                     <span className="shrink-0 font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
                       {group.items.length} listed
@@ -90,7 +98,7 @@ export function SkillCategoriesSection() {
             <li>
               <FadeIn delay={groups.length * 0.06} className="h-full">
                 <Card variant="default" padding="lg" className="h-full">
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <h3 className="text-h4">Other technologies</h3>
                     <span className="shrink-0 font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
                       {uncategorized.length} listed
