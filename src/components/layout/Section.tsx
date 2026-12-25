@@ -17,7 +17,9 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
 
 const variantStyles: Record<SectionVariant, string> = {
   default: '',
-  secondary: 'bg-background-secondary',
+  // Hairline edges separate the near-black secondary surface from the
+  // primary background, which colour alone cannot do at these values.
+  secondary: 'border-y border-line/60 bg-background-secondary',
   ambient: 'bg-ambient',
 };
 
