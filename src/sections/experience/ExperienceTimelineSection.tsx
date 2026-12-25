@@ -63,12 +63,16 @@ export function ExperienceTimelineSection() {
         </FadeIn>
       ) : (
         <FadeIn delay={0.1} className="mt-12">
-          <ol className="relative space-y-12">
+          {/* The rail is a sibling of the <ol>, not a child: an <ol>'s
+              content model only allows <li> children, and a direct
+              <span> inside it is invalid HTML. */}
+          <div className="relative">
             <span
               aria-hidden="true"
               className="absolute bottom-2 left-[5px] top-2 w-px bg-line"
             />
-            {experience.map((entry) => (
+            <ol className="space-y-12">
+              {experience.map((entry) => (
               <li key={entry.id} className="relative pl-10 sm:pl-14">
                 <span
                   aria-hidden="true"
@@ -136,8 +140,9 @@ export function ExperienceTimelineSection() {
                   </>
                 )}
               </li>
-            ))}
-          </ol>
+              ))}
+            </ol>
+          </div>
         </FadeIn>
       )}
     </Section>

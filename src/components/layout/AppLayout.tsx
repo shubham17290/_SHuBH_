@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
 import { ROUTES } from '../../app/routes';
+import { absoluteSiteUrl, SITE_URL } from '../../lib/site';
 import { Navbar } from '../navigation/Navbar';
 import { Footer } from './Footer';
 
@@ -82,6 +83,33 @@ function RouteEffects() {
     document
       .querySelector('meta[name="twitter:description"]')
       ?.setAttribute('content', meta.description);
+
+    // Canonical/og:url and absolute og:image are emitted only when the
+    // production origin is configured (VITE_SITE_URL). Crawlers that
+    // execute JS (Google/Bing) read these; until a domain exists, no
+    // invented absolute URL is published.
+    const canonicalUrl = absoluteSiteUrl(pathname);
+    if (canonicalUrl) {
+      let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      canonical.href = canonicalUrl;
+      document
+        .querySelector('meta[property="og:url"]')
+        ?.setAttribute('content', canonicalUrl);
+      // Social crawlers require an absolute og:image/twitter:image; the
+      // static tags in index.html are site-relative.
+      const absoluteImage = `${SITE_URL}/og-image.png`;
+      document
+        .querySelector('meta[property="og:image"]')
+        ?.setAttribute('content', absoluteImage);
+      document
+        .querySelector('meta[name="twitter:image"]')
+        ?.setAttribute('content', absoluteImage);
+    }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     document.getElementById('main-content')?.focus({ preventScroll: true });

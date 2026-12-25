@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Github, Globe, Linkedin, Mail, type LucideIcon } from 'lucide-react';
 
 import type { ContactMethod, ContactMethodKind } from '../../data/contact';
@@ -26,6 +26,36 @@ const linkClassName =
   'inline-flex min-h-11 items-center gap-1.5 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4';
 
 /**
+ * Copy via the async Clipboard API, falling back to a temporary
+ * textarea for contexts where it is unavailable (permissions,
+ * insecure context). Returns whether the copy actually succeeded, so
+ * the UI never shows "Copied" for a failed copy.
+ */
+async function copyTextToClipboard(value: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    const textarea = document.createElement('textarea');
+    textarea.value = value;
+    textarea.setAttribute('readonly', '');
+    // Off-screen but rendered: display:none makes selection a no-op.
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    let succeeded = false;
+    try {
+      succeeded = document.execCommand('copy');
+    } catch {
+      succeeded = false;
+    }
+    textarea.remove();
+    return succeeded;
+  }
+}
+
+/**
  * Single verified contact method (Phase 10-C).
  * External destinations open in a new tab with descriptive labels;
  * mailto: links render as plain same-tab anchors. Decorative
@@ -33,6 +63,7 @@ const linkClassName =
  */
 export function ContactMethodCard({ method }: ContactMethodCardProps) {
   const [copied, setCopied] = useState(false);
+  const copiedTimerRef = useRef<number | null>(null);
   const Icon = icons[method.kind];
   const linkText = linkTexts[method.kind];
   const label = method.external
@@ -40,24 +71,35 @@ export function ContactMethodCard({ method }: ContactMethodCardProps) {
     : `${linkText} — ${method.label}`;
   const emailAddress = method.kind === 'email' ? method.href.replace(/^mailto:/, '') : null;
 
+  // Clear the pending "Copied" reset when the card unmounts, so no
+  // state update fires on a dead component.
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleCopyEmail = async () => {
     if (!emailAddress) {
       return;
     }
-    try {
-      await navigator.clipboard.writeText(emailAddress);
-    } catch {
-      // Clipboard API unavailable (permissions/insecure context):
-      // fall back to a temporary textarea copy.
-      const textarea = document.createElement('textarea');
-      textarea.value = emailAddress;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      textarea.remove();
+    // A rapid second click must not have the previous timer flash
+    // "Copied" off milliseconds after the new copy.
+    if (copiedTimerRef.current !== null) {
+      window.clearTimeout(copiedTimerRef.current);
+      copiedTimerRef.current = null;
+    }
+    const succeeded = await copyTextToClipboard(emailAddress);
+    if (!succeeded) {
+      return;
     }
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    copiedTimerRef.current = window.setTimeout(() => {
+      copiedTimerRef.current = null;
+      setCopied(false);
+    }, 2000);
   };
 
   return (
