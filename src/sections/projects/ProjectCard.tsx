@@ -10,7 +10,7 @@ interface ProjectCardProps {
 }
 
 const linkClassName =
-  'inline-flex items-center gap-1.5 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary';
+  'inline-flex min-h-11 items-center gap-1.5 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4';
 
 function formatStatus(status: Project['status']): string | undefined {
   if (!status) {
@@ -42,7 +42,6 @@ function ProjectLinkAnchor({ project, link }: { project: Project; link: ProjectL
   return (
     <Link to={link.url} aria-label={label} className={linkClassName}>
       {link.label}
-      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
     </Link>
   );
 }
@@ -57,9 +56,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const category = project.category?.trim();
   const status = formatStatus(project.status);
   const meta = [category, project.year, status].filter(Boolean).join(' · ');
+  const primaryLink = project.links?.[0];
+  const primaryLinkIsExternal = primaryLink?.url.startsWith('http') ?? false;
+  // Link-less projects must not look clickable: no hover lift and no
+  // pointer affordance (the title stays plain text).
+  const hasDestination = Boolean(primaryLink);
 
   return (
-    <Card variant="interactive" padding="lg" className="flex h-full flex-col">
+    <Card
+      variant={hasDestination ? 'interactive' : 'default'}
+      padding="lg"
+      className="flex h-full flex-col"
+    >
       {project.image && (
         <img
           src={project.image}
@@ -75,10 +83,34 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </p>
       )}
 
-      <h3 className="mt-3 text-h3">{project.title}</h3>
-      <p className="mt-3 text-foreground-secondary">{project.summary}</p>
+      <h3 className="mt-3 break-words text-h4">
+        {primaryLink ? (
+          primaryLinkIsExternal ? (
+            <a
+              href={primaryLink.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.title} — ${primaryLink.label} (opens in new tab)`}
+              className="transition-colors duration-base ease-standard hover:text-accent hover:underline hover:underline-offset-4"
+            >
+              {project.title}
+            </a>
+          ) : (
+            <Link
+              to={primaryLink.url}
+              aria-label={`${project.title} — ${primaryLink.label}`}
+              className="transition-colors duration-base ease-standard hover:text-accent hover:underline hover:underline-offset-4"
+            >
+              {project.title}
+            </Link>
+          )
+        ) : (
+          project.title
+        )}
+      </h3>
+      <p className="mt-3 break-words text-foreground-secondary">{project.summary}</p>
       {project.description && (
-        <p className="mt-3 text-body-sm text-foreground-secondary">
+        <p className="mt-3 line-clamp-3 text-body-sm text-foreground-secondary">
           {project.description}
         </p>
       )}
