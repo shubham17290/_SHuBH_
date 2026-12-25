@@ -10,7 +10,7 @@ import { FadeIn } from './FadeIn';
 import { SectionHeading } from './SectionHeading';
 
 const sectionLinkClassName =
-  'group inline-flex items-center gap-2 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary';
+  'group inline-flex min-h-11 items-center gap-2 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4';
 
 /**
  * Home technical-interests preview (Phase 05-D).
@@ -59,11 +59,11 @@ export function TechnicalInterestsSection() {
             <span className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-card text-accent">
               <Compass aria-hidden="true" className="size-5" />
             </span>
-            <h3 className="mt-5 text-h3">Technical interests coming soon</h3>
+            <h3 className="mt-5 text-h3">Technologies in the projects</h3>
             <p className="mt-3 max-w-xl text-foreground-secondary">
-              This preview will list selected technologies from the skills
-              registry as they are added. Until then, the Skills page is
-              reserved for the full collection.
+              The full categorised toolkit lives on the Skills page. The
+              projects show each technology in use — with source code
+              and live demos where available.
             </p>
           </Card>
         </FadeIn>
