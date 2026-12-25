@@ -6,21 +6,24 @@ import { Section } from '../../components/layout/Section';
 import { Card } from '../../components/ui/Card';
 import { getButtonClassName } from '../../components/ui/buttonStyles';
 import { FadeIn } from './FadeIn';
+import portraitFallback from '../../assets/shubham_1-1024.jpg';
+import portrait640 from '../../assets/shubham_1-640.webp';
+import portrait1024 from '../../assets/shubham_1-1024.webp';
 
 /**
  * Home hero (Phase 05-A).
- * Identity first, one restrained technical visual (a decorative code
- * panel, hidden from assistive tech). No employment/availability or
- * experience claims are made — none were provided or verified.
+ * Identity first, portrait visual (responsive WebP with a compressed
+ * JPEG fallback). No employment/availability or experience claims
+ * are made — none were provided or verified.
  */
 export function HeroSection() {
   return (
     <Section spacing="lg" containerSize="xl" aria-labelledby="home-hero-title">
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <FadeIn className="lg:col-span-7">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <FadeIn className="min-w-0 lg:col-span-7">
           <p className="flex items-center gap-3 font-mono text-overline text-accent uppercase">
-            <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
-            Software Engineer · Developer
+            <span aria-hidden="true" className="h-px w-10 shrink-0 bg-accent/70" />
+            <span className="min-w-0">Software Engineer · Developer</span>
           </p>
           <h1 id="home-hero-title" className="mt-6 text-display">
             Shubham <span className="ds-text-accent-gradient">Maurya</span>
@@ -45,51 +48,44 @@ export function HeroSection() {
               Get in Touch
             </Link>
           </div>
+          <p className="mt-5">
+            <Link
+              to={ROUTES.resume}
+              className="group inline-flex min-h-11 items-center gap-2 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4"
+            >
+              View résumé
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-base ease-standard motion-safe:group-hover:translate-x-0.5"
+              />
+            </Link>
+          </p>
         </FadeIn>
 
-        <FadeIn delay={0.15} className="lg:col-span-5">
-          <div aria-hidden="true" className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="ds-glow absolute inset-0" />
+        <FadeIn delay={0.15} className="min-w-0 lg:col-span-5">
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <div aria-hidden="true" className="ds-glow absolute inset-0" />
             <Card
               variant="elevated"
               padding="none"
               className="relative z-raised overflow-hidden"
             >
-              <div className="flex items-center gap-2 border-b border-line/70 px-5 py-3.5">
-                <span className="size-2.5 rounded-full bg-accent/80" />
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="ml-2 font-mono text-caption text-foreground-secondary">
-                  shubham — engineer.ts
-                </span>
-              </div>
-              <pre className="overflow-x-auto px-5 py-5 font-mono text-body-sm leading-7 text-foreground-secondary">
-                <code>
-                  <span className="block">
-                    <span className="text-accent">const</span>{' '}
-                    <span className="text-foreground-primary">focus</span> = [
-                  </span>
-                  <span className="block pl-5">
-                    <span className="text-foreground-primary">"fundamentals"</span>,
-                  </span>
-                  <span className="block pl-5">
-                    <span className="text-foreground-primary">"maintainability"</span>,
-                  </span>
-                  <span className="block pl-5">
-                    <span className="text-foreground-primary">"craft"</span>,
-                  </span>
-                  <span className="block">];</span>
-                  <span className="block">
-                    <span className="text-accent">function</span>{' '}
-                    <span className="text-foreground-primary">build</span>(problem) {'{'}
-                  </span>
-                  <span className="block pl-5">
-                    <span className="text-accent">return</span> solve(problem, {'{'} carefully:{' '}
-                    <span className="text-foreground-primary">true</span> {'}'});
-                  </span>
-                  <span className="block">{'}'}</span>
-                </code>
-              </pre>
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet={`${portrait640} 640w, ${portrait1024} 1024w`}
+                  sizes="(min-width: 1024px) 480px, (max-width: 640px) calc(100vw - 2.5rem), 576px"
+                />
+                <img
+                  src={portraitFallback}
+                  alt="Portrait of Shubham Maurya"
+                  width={1024}
+                  height={1024}
+                  loading="eager"
+                  decoding="async"
+                  className="aspect-[4/5] w-full object-cover object-top sm:aspect-[1/1] lg:aspect-[4/5]"
+                />
+              </picture>
               <p className="border-t border-line/70 px-5 py-3.5 font-mono text-caption text-foreground-secondary">
                 clean interfaces · maintainable systems · honest software
               </p>
