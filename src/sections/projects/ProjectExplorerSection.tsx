@@ -35,10 +35,10 @@ export function ProjectExplorerSection() {
     >
       <FadeIn>
         <PageSectionHeading
-          eyebrow="01 — Registry"
+          eyebrow="01 — All work"
           title="All projects"
           headingId="projects-explorer-heading"
-          description="The same typed registry that powers the Home page featured preview — filter it by category, then follow each project to its repository or live demo."
+          description="Filter by category, then follow each project to its repository or live demo."
         />
       </FadeIn>
 
@@ -83,7 +83,8 @@ export function ProjectExplorerSection() {
                   aria-pressed={activeCategory === category}
                   onClick={() => setActiveCategory(category)}
                 >
-                  {category}
+                  {category} (
+                  {projects.filter((project) => project.category?.trim() === category).length})
                 </Button>
               ))}
             </div>
