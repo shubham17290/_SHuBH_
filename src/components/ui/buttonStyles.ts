@@ -4,9 +4,11 @@ export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'outline' | 'gh
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const variantStyles: Record<ButtonVariant, string> = {
-  // Deep crimson fill; primary text on crimson measures 11.69:1.
+  // Deep crimson fill; primary text on crimson measures 11.69:1. The
+  // accent edge keeps the button boundary perceivable against the page
+  // background (crimson fill alone is only ~1.6:1 against it).
   primary:
-    'border border-transparent bg-crimson text-foreground-primary hover:bg-accent hover:text-background',
+    'border border-accent/80 bg-crimson text-foreground-primary hover:border-accent hover:bg-accent hover:text-background',
   // Accent fill with dark text (4.96:1) — never light text on accent.
   accent:
     'border border-transparent bg-accent text-background hover:bg-foreground-primary',
@@ -19,7 +21,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'min-h-10 px-4 text-sm',
+  sm: 'min-h-11 px-4 text-sm',
   md: 'min-h-11 px-6 text-base',
   lg: 'min-h-[3.25rem] px-8 text-base',
 };
