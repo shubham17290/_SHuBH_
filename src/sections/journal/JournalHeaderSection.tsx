@@ -8,7 +8,7 @@ import { FadeIn } from '../home/FadeIn';
  */
 export function JournalHeaderSection() {
   return (
-    <Section spacing="lg" containerSize="xl" aria-labelledby="journal-title">
+    <Section spacing="md" containerSize="xl" aria-labelledby="journal-title">
       <FadeIn className="max-w-3xl">
         <p className="flex items-center gap-3 font-mono text-overline text-accent uppercase">
           <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
