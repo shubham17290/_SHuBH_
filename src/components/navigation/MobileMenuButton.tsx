@@ -28,7 +28,7 @@ export function MobileMenuButton({
       aria-expanded={open}
       aria-controls={controlsId}
       aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-      className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/60 text-foreground-primary transition-colors duration-base ease-standard hover:border-accent/60 hover:text-accent lg:hidden"
+      className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/60 text-foreground-primary transition-colors duration-base ease-standard hover:border-accent/60 hover:text-accent xl:hidden"
     >
       {open ? (
         <X aria-hidden="true" className="size-5" />
