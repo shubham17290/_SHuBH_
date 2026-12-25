@@ -13,7 +13,7 @@ export interface MobileNavigationProps {
 }
 
 /** Viewport at/above which the desktop navigation takes over. */
-const DESKTOP_QUERY = '(min-width: 1024px)';
+const DESKTOP_QUERY = '(min-width: 1280px)';
 
 /**
  * Mobile navigation panel (Phase 04).
@@ -35,6 +35,32 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
       if (event.key === 'Escape') {
         onClose();
         document.getElementById(MOBILE_MENU_BUTTON_ID)?.focus();
+        return;
+      }
+      // Focus trap: background content stays in the tab order behind a
+      // scroll-locked page, so cycle Tab between the toggle button and
+      // the panel links instead of leaking focus behind the menu.
+      if (event.key === 'Tab') {
+        const toggle = document.getElementById(MOBILE_MENU_BUTTON_ID);
+        const focusables = [
+          ...(toggle ? [toggle] : []),
+          ...panelRef.current!.querySelectorAll<HTMLElement>('a[href], button'),
+        ];
+        if (focusables.length === 0) {
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!first || !last) {
+          return;
+        }
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -63,13 +89,13 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   }
 
   return (
-    <div id={MOBILE_NAVIGATION_ID} className="lg:hidden">
+    <div id={MOBILE_NAVIGATION_ID} className="xl:hidden">
       <nav
         ref={panelRef}
         aria-label="Mobile"
-        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line/70 bg-background/95 shadow-elevated backdrop-blur-xl sm:max-h-[calc(100dvh-5rem)]"
+        className="mobile-menu-panel max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-line/70 bg-background/95 shadow-elevated backdrop-blur-xl sm:max-h-[calc(100dvh-5rem)]"
       >
-        <ul className="px-3 py-3">
+        <ul className="px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           {navigationItems.map((item) => (
             <li key={item.href}>
               <NavigationLink item={item} variant="mobile" onNavigate={onClose} />
