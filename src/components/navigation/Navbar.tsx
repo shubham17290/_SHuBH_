@@ -45,7 +45,7 @@ export function Navbar() {
         <Link
           to={ROUTES.home}
           aria-label="Shubham — home"
-          className="font-display text-lg font-semibold tracking-[0.22em] text-foreground-primary uppercase transition-colors duration-base ease-standard hover:text-accent"
+          className="shrink-0 font-display text-lg font-semibold tracking-[0.22em] text-foreground-primary uppercase transition-colors duration-base ease-standard hover:text-accent"
         >
           SHUBHAM<span aria-hidden="true" className="text-accent">.</span>
         </Link>
@@ -55,10 +55,11 @@ export function Navbar() {
           <NavLink
             to={ROUTES.contact}
             onClick={closeMobileMenu}
+            aria-label="Contact Shubham"
             className={({ isActive }) =>
               cx(
-                getButtonClassName('primary', 'md'),
-                'max-lg:hidden',
+                getButtonClassName('primary', 'sm'),
+                'max-xl:hidden px-4 sm:px-6',
                 isActive && 'bg-accent text-background',
               )
             }
