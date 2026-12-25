@@ -6,4 +6,5 @@ export { ExperiencePage } from './ExperiencePage';
 export { JournalPage } from './JournalPage';
 export { GithubPage } from './GithubPage';
 export { ContactPage } from './ContactPage';
+export { ResumePage } from './ResumePage';
 export { NotFoundPage } from './NotFoundPage';
