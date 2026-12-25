@@ -11,7 +11,7 @@ import { FadeIn } from '../home/FadeIn';
 import { getGithubRepositories } from './repositoryShowcase';
 
 const repositoryLinkClassName =
-  'inline-flex items-center gap-1.5 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary';
+  'inline-flex min-h-11 items-center gap-1.5 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4';
 
 /**
  * Repository showcase (Phase 09-B/D).
@@ -59,10 +59,10 @@ export function RepositoryShowcaseSection() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`View the GitHub profile of ${githubProfile.username} (opens in new tab)`}
-                className={getButtonClassName('outline', 'md')}
+                className={`${getButtonClassName('outline', 'md')} w-full sm:w-auto`}
               >
                 <Github aria-hidden="true" className="size-4" />
-                github.com/{githubProfile.username}
+                <span className="truncate">github.com/{githubProfile.username}</span>
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </a>
             </p>
@@ -76,10 +76,13 @@ export function RepositoryShowcaseSection() {
                 <Card variant="interactive" padding="lg">
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                     <div className="max-w-2xl">
-                      <h3 className="text-h3">{project.title}</h3>
-                      <p className="mt-3 text-foreground-secondary">
-                        {project.description ?? project.summary}
+                      <p className="font-mono text-caption tracking-[0.14em] text-foreground-secondary uppercase">
+                        {[project.category, project.status?.replace('-', ' ')]
+                          .filter(Boolean)
+                          .join(' · ')}
                       </p>
+                      <h3 className="mt-3 text-h3">{project.title}</h3>
+                      <p className="mt-3 text-foreground-secondary">{project.summary}</p>
                       {project.stack.length > 0 && (
                         <ul
                           className="mt-5 flex flex-wrap gap-2"
@@ -95,7 +98,7 @@ export function RepositoryShowcaseSection() {
                         </ul>
                       )}
                     </div>
-                    <p className="shrink-0">
+                    <div className="flex shrink-0 flex-col gap-1 sm:items-end">
                       <a
                         href={repositoryUrl}
                         target="_blank"
@@ -107,7 +110,22 @@ export function RepositoryShowcaseSection() {
                         View repository
                         <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
                       </a>
-                    </p>
+                      {(project.links ?? [])
+                        .filter((link) => link.url !== repositoryUrl)
+                        .map((link) => (
+                          <a
+                            key={`${link.label}-${link.url}`}
+                            href={link.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${link.label} for ${project.title} (opens in new tab)`}
+                            className={repositoryLinkClassName}
+                          >
+                            {link.label}
+                            <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+                          </a>
+                        ))}
+                    </div>
                   </div>
                 </Card>
               </li>
