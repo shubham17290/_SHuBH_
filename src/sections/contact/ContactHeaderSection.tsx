@@ -9,7 +9,7 @@ import { FadeIn } from '../home/FadeIn';
  */
 export function ContactHeaderSection() {
   return (
-    <Section spacing="lg" containerSize="xl" aria-labelledby="contact-title">
+    <Section spacing="md" containerSize="xl" aria-labelledby="contact-title">
       <FadeIn className="max-w-3xl">
         <p className="flex items-center gap-3 font-mono text-overline text-accent uppercase">
           <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
@@ -19,9 +19,10 @@ export function ContactHeaderSection() {
           Let&apos;s Connect<span className="text-accent">.</span>
         </h1>
         <p className="mt-6 text-body-lg text-foreground-secondary">
-          This page lists the verified ways to get in touch — direct
-          channels only, each linking straight to its destination.
-          Additional channels will be listed here as they are confirmed.
+          Email is the fastest way to reach me — whether it is an
+          opportunity, a question about a project, or a good technical
+          conversation. Every channel below links straight to its
+          destination.
         </p>
       </FadeIn>
     </Section>
