@@ -32,7 +32,7 @@ export function ContactMethodsSection() {
           eyebrow="01 — Contact methods"
           title="Ways to reach me"
           headingId="contact-methods-heading"
-          description="Verified direct channels. Each card links straight to its destination — there is no contact form on this site."
+          description="Direct channels only — pick whichever suits you best. Email also has a one-tap copy button."
         />
       </FadeIn>
 
