@@ -8,7 +8,7 @@ import { FadeIn } from '../home/FadeIn';
  */
 export function ExperienceHeaderSection() {
   return (
-    <Section spacing="lg" containerSize="xl" aria-labelledby="experience-title">
+    <Section spacing="md" containerSize="xl" aria-labelledby="experience-title">
       <FadeIn className="max-w-3xl">
         <p className="flex items-center gap-3 font-mono text-overline text-accent uppercase">
           <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
@@ -18,10 +18,9 @@ export function ExperienceHeaderSection() {
           Experience<span className="text-accent">.</span>
         </h1>
         <p className="mt-6 text-body-lg text-foreground-secondary">
-          A chronological record of roles, organizations, and the work
-          behind them — presented plainly, with dates and
-          responsibilities drawn from verified registry entries as they
-          are added.
+          Roles, education and the work behind them — presented plainly.
+          Project work is covered in depth on the Projects page; this
+          page collects the formal record: experience and education.
         </p>
       </FadeIn>
     </Section>
