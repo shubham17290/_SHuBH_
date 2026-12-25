@@ -8,7 +8,7 @@ import { FadeIn } from '../home/FadeIn';
  */
 export function SkillsHeaderSection() {
   return (
-    <Section spacing="lg" containerSize="xl" aria-labelledby="skills-title">
+    <Section spacing="md" containerSize="xl" aria-labelledby="skills-title">
       <FadeIn className="max-w-3xl">
         <p className="flex items-center gap-3 font-mono text-overline text-accent uppercase">
           <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
@@ -18,11 +18,10 @@ export function SkillsHeaderSection() {
           Skills<span className="text-accent">.</span>
         </h1>
         <p className="mt-6 text-body-lg text-foreground-secondary">
-          A categorised map of the technologies and computer-science areas
-          I work with — listed plainly, by name and category only. No
-          invented proficiency percentages, experience levels, or
-          progress bars: if a technology is listed here, it is listed
-          because it is really part of the toolkit.
+          The technologies behind the work on this site — full-stack web
+          development, AI and machine learning, data systems and the
+          tools that tie them together. Every technology listed here is
+          used in a project you can open and inspect.
         </p>
       </FadeIn>
     </Section>
