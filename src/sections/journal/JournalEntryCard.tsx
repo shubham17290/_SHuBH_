@@ -11,7 +11,7 @@ interface JournalEntryCardProps {
 }
 
 const linkClassName =
-  'inline-flex items-center gap-1.5 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary';
+  'inline-flex min-h-11 items-center gap-1.5 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4';
 
 /**
  * Single journal entry presentation (Phase 09-B).
@@ -31,8 +31,8 @@ export function JournalEntryCard({ entry }: JournalEntryCardProps) {
         {entry.readingTimeMinutes ? ` · ${entry.readingTimeMinutes} min read` : null}
       </p>
 
-      <h3 className="mt-3 text-h3">{entry.title}</h3>
-      <p className="mt-3 text-foreground-secondary">{entry.excerpt}</p>
+      <h3 className="mt-3 break-words text-h3">{entry.title}</h3>
+      <p className="mt-3 break-words text-foreground-secondary">{entry.excerpt}</p>
 
       {entry.updatedAt && (
         <p className="mt-3 text-body-sm text-foreground-secondary">
@@ -76,7 +76,6 @@ export function JournalEntryCard({ entry }: JournalEntryCardProps) {
               className={linkClassName}
             >
               Read article
-              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
             </Link>
           )}
         </p>
