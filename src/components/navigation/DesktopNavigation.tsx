@@ -14,8 +14,8 @@ export function DesktopNavigation() {
   const links = navigationItems.filter((item) => item.href !== ROUTES.contact);
 
   return (
-    <nav aria-label="Primary" className="hidden lg:block">
-      <ul className="flex items-center gap-1 xl:gap-2">
+    <nav aria-label="Primary" className="hidden xl:block">
+      <ul className="flex items-center gap-1 2xl:gap-2">
         {links.map((item) => (
           <li key={item.href}>
             <NavigationLink item={item} variant="desktop" />
