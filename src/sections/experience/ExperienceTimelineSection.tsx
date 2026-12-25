@@ -1,4 +1,8 @@
 import { Briefcase, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+import { ROUTES } from '../../app/routes';
+import { getButtonClassName } from '../../components/ui/buttonStyles';
 
 import { PageSectionHeading } from '../../components/common/PageSectionHeading';
 import { experience } from '../../data/experience';
@@ -29,7 +33,7 @@ export function ExperienceTimelineSection() {
           eyebrow="01 — Experience"
           title="Professional experience"
           headingId="experience-timeline-heading"
-          description="Roles and organizations in the order they are recorded in the experience registry, most recent first as entries are added."
+          description="Roles and organizations, most recent first. Formal roles will be listed here as they are added."
         />
       </FadeIn>
 
@@ -39,13 +43,21 @@ export function ExperienceTimelineSection() {
             <span className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-card text-accent">
               <Briefcase aria-hidden="true" className="size-5" />
             </span>
-            <h3 className="mt-5 text-h3">No experience entries yet</h3>
+            <h3 className="mt-5 text-h3">Experience so far, in projects</h3>
             <p className="mt-3 max-w-2xl text-foreground-secondary">
-              This timeline is wired to the experience registry, which
-              currently has no entries. Verified roles — with their
-              organizations, dates, responsibilities, and technologies —
-              will appear here as they are added. Nothing has been
-              filled in on speculation.
+              No formal roles to list yet — the experience on this site
+              lives in the work itself: full-stack platforms, AI
+              applications and systems projects, each with its stack and
+              (where public) source code and live demo. Education is
+              listed below.
+            </p>
+            <p className="mt-6 flex flex-wrap gap-3">
+              <Link to={ROUTES.projects} className={getButtonClassName('primary', 'md')}>
+                View projects
+              </Link>
+              <Link to={ROUTES.contact} className={getButtonClassName('outline', 'md')}>
+                Get in touch
+              </Link>
             </p>
           </Card>
         </FadeIn>
