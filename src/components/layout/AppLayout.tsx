@@ -97,9 +97,13 @@ function RouteEffects() {
         document.head.appendChild(canonical);
       }
       canonical.href = canonicalUrl;
-      document
-        .querySelector('meta[property="og:url"]')
-        ?.setAttribute('content', canonicalUrl);
+      let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+      if (!ogUrl) {
+        ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        document.head.appendChild(ogUrl);
+      }
+      ogUrl.setAttribute('content', canonicalUrl);
       // Social crawlers require an absolute og:image/twitter:image; the
       // static tags in index.html are site-relative.
       const absoluteImage = `${SITE_URL}/og-image.png`;
