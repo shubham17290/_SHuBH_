@@ -33,7 +33,7 @@ export const projects: readonly Project[] = [
     slug: 'quest',
     title: 'Quest',
     summary:
-      'A productivity and study companion designed to help users organize learning activities and manage their study workflow.',
+      'A productivity and study companion designed to help users organise learning activities and manage their study workflow.',
     description:
       'A study dashboard combining Pomodoro timing, to-do lists, study planning, flashcards, quizzes, goal and progress tracking, study groups, and AI chat assistance.',
     category: 'Full-Stack Development',
@@ -94,7 +94,7 @@ export const projects: readonly Project[] = [
       'An AI-powered fake news detection application that analyzes news articles using Natural Language Processing and machine learning.',
     description:
       'Developed as the IBM PBEL Final Project. Processes article text with NLP preprocessing, TF-IDF feature extraction, and a Logistic Regression classifier to predict whether news is real or fake, served through a Flask web interface.',
-    category: 'AI / Machine Learning',
+    category: 'AI & Machine Learning',
     stack: [
       'Python',
       'Flask',
@@ -121,7 +121,7 @@ export const projects: readonly Project[] = [
       'A full-stack blogging platform designed for creating, publishing and managing digital content.',
     description:
       'React and Vite frontend with a Node.js/Express REST API deployed on Vercel Serverless functions. Uses Supabase Auth and PostgreSQL in production, with JWT verification on the backend.',
-    category: 'Web Development / Full Stack',
+    category: 'Full-Stack Development',
     stack: ['React', 'Vite', 'Node.js', 'Express', 'Supabase', 'PostgreSQL'],
     status: 'completed',
     featured: true,
@@ -138,7 +138,7 @@ export const projects: readonly Project[] = [
       'An AI-powered Telegram bot supporting conversational memory, persistent chat history and administrative operations.',
     description:
       'Python Telegram bot with streaming AI responses, multi-turn context, history persistence, per-user rate limiting, spam detection, secret redaction in logs, and admin commands. Uses async SQLAlchemy with SQLite or PostgreSQL and ships with Docker support.',
-    category: 'AI / Automation',
+    category: 'AI & Machine Learning',
     stack: [
       'Python',
       'Telegram Bot API',
@@ -160,7 +160,7 @@ export const projects: readonly Project[] = [
       'A travel accommodation discovery and listing platform with an AI-powered travel assistant.',
     description:
       'Browse, search, sort, and manage accommodation listings with full CRUD, Joi server-side validation, MongoDB/Mongoose persistence, EJS views, a localStorage wishlist, and an OpenRouter-backed Travel Buddy grounded in real listings.',
-    category: 'Web Development / Full Stack',
+    category: 'Full-Stack Development',
     stack: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'EJS', 'Bootstrap', 'Joi', 'OpenRouter'],
     featured: true,
     links: [{ label: 'GitHub', url: 'https://github.com/shubham17290/PinGo' }],
@@ -172,8 +172,8 @@ export const projects: readonly Project[] = [
     summary:
       'An investigative network analysis platform designed to visualize relationships and identify patterns across connected data.',
     description:
-      'Fork of mauryashivi199-ui/AI-Criminal-Network-Analysis-System for Smart India Hackathon 2026 (SIH26189). Includes a FastAPI/NetworkX graph service with sample datasets and a React/Cytoscape.js dashboard; documented capabilities are not verified as production functionality.',
-    category: 'AI / Cybersecurity',
+      'Smart India Hackathon 2026 (SIH26189) entry, built on the mauryashivi199-ui fork: a FastAPI/NetworkX graph service with sample datasets and a React/Cytoscape.js dashboard for exploring relationship patterns.',
+    category: 'AI & Machine Learning',
     stack: ['Python', 'FastAPI', 'NetworkX', 'React', 'Vite', 'Cytoscape.js'],
     status: 'in-progress',
     links: [
@@ -190,8 +190,8 @@ export const projects: readonly Project[] = [
     summary:
       'A computer vision platform for object detection, multi-object tracking and intelligent visual analytics.',
     description:
-      'Fork of vincenzo-afk/VisionX. Implements YOLOv8 inference, ByteTrack/BoT-SORT tracking, region and line-crossing counting, a FastAPI backend with SQLite persistence, and a web operator dashboard. No live deployment verified.',
-    category: 'AI / Computer Vision',
+      'Built on the vincenzo-afk/VisionX fork: YOLOv8 inference, ByteTrack/BoT-SORT tracking, region and line-crossing counting, a FastAPI backend with SQLite persistence, and a web operator dashboard.',
+    category: 'AI & Machine Learning',
     stack: [
       'Python',
       'FastAPI',
