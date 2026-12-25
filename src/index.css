@@ -58,7 +58,56 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 2px;
+  }
+
+  /* Print/save-as-PDF: the dark theme and scroll-reveal initial states
+     (opacity 0 until scrolled into view) must never yield blank or
+     ink-heavy pages — recruiters print portfolios. */
+  @media print {
+    html,
+    body {
+      background-color: #fff !important;
+      color: #111 !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      opacity: 1 !important;
+      transform: none !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+      background-color: transparent !important;
+      color: #111 !important;
+      border-color: #999 !important;
+    }
+
+    header,
+    footer {
+      display: none !important;
+    }
+
+    a {
+      color: #111 !important;
+      text-decoration: underline;
+    }
+  }
+
+  /* Mobile navigation panel entrance (motion-safe: the global
+     reduced-motion rule below collapses it for those users). */
+  @keyframes mobile-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .mobile-menu-panel {
+    animation: mobile-menu-in 200ms var(--ease-out);
   }
 
   @media (prefers-reduced-motion: reduce) {
