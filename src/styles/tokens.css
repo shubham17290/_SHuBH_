@@ -13,20 +13,26 @@
   /* ---------- Colour: approved palette ---------- */
   --color-bg-primary: #160000;
   --color-bg-primary-rgb: 22 0 0;
-  --color-bg-secondary: #220300;
-  --color-bg-secondary-rgb: 34 3 0;
+  --color-bg-secondary: #230505;
+  --color-bg-secondary-rgb: 35 5 5;
   --color-bg-card: #260609;
   --color-bg-card-rgb: 38 6 9;
   --color-crimson: #680311;
   --color-crimson-rgb: 104 3 17;
   --color-accent: #d94b62;
   --color-accent-rgb: 217 75 98;
+  /* Light accent for gradient text tails — crimson (#680311) on the page
+     background measures only ~1.6:1, this measures ~9.4:1. */
+  --color-accent-light: #ff8fa3;
+  --color-accent-light-rgb: 255 143 163;
   --color-text-primary: #f8f1ef;
   --color-text-primary-rgb: 248 241 239;
   --color-text-secondary: #b9a5a5;
   --color-text-secondary-rgb: 185 165 165;
-  --color-border: #54232a;
-  --color-border-rgb: 84 35 42;
+  /* Lightened from #54232a (1.6:1 on the page background) to ~2.9:1 so
+     card/section boundaries stay perceivable on low-quality displays. */
+  --color-border: #8a454f;
+  --color-border-rgb: 138 69 79;
 
   /* ---------- Typography: families ---------- */
   --font-display: 'Fraunces', 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -47,7 +53,7 @@
   --font-size-body: 1rem;
   --font-size-body-sm: 0.875rem;
   --font-size-caption: 0.75rem;
-  --font-size-overline: 0.72rem;
+  --font-size-overline: 0.75rem;
 
   --font-weight-light: 300;
   --font-weight-regular: 400;
