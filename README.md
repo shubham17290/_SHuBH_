@@ -11,8 +11,11 @@ and layout.
 > same suite runs in CI on GitHub). All routes and SPA deep-linking
 > are verified against the production build. `vercel.json` provides
 > the SPA rewrite and security headers (CSP with no third-party
-> origins — fonts are self-hosted). The site has **not** been
-> deployed — see Deployment below. The projects, skills, education,
+> origins — fonts are self-hosted). The site is deployed on Vercel at
+> https://shubham-portfolio-rho-six.vercel.app (`main` auto-deploys;
+> `VITE_SITE_URL` is configured, so canonical URLs, `sitemap.xml` and
+> the `robots.txt` Sitemap line are emitted) — see Deployment below.
+> The projects, skills, education,
 > experience and contact registries are populated with verified
 > entries (including the IBM PBEL internship, AKTU education and
 > LinkedIn); the journal registry stays intentionally empty until
@@ -72,6 +75,11 @@ npm run preview
 ```
 
 ## Deployment (Vercel)
+
+**Live:** https://shubham-portfolio-rho-six.vercel.app — the Vercel
+project `shubham-portfolio` is linked to this repository's `main`
+branch, so pushes deploy automatically. `VITE_SITE_URL` is set there
+(Production + Preview) to the production origin.
 
 The project is prepared for Vercel (Vite preset). `vercel.json` in the
 repo root carries the SPA rewrite (client-side routes must serve

@@ -78,6 +78,13 @@ function sitemapAndRobots(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), sitemapAndRobots()],
+  build: {
+    // Vite inlines assets below 4 kB as data: URLs. A handful of tiny
+    // Fontsource subsets qualify, and the production CSP (font-src 'self')
+    // blocks data: fonts — keep every font as a hashed asset file instead.
+    assetsInlineLimit: (filePath) =>
+      /\.(?:woff2?|ttf|otf|eot)$/i.test(filePath) ? false : undefined,
+  },
   server: {
     host: devHost,
     port: 5173,
