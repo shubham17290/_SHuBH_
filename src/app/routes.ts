@@ -13,6 +13,7 @@ export const ROUTES = {
   journal: '/journal',
   github: '/github',
   contact: '/contact',
+  resume: '/resume',
   notFound: '*',
 } as const;
 
