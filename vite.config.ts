@@ -1,5 +1,16 @@
-import { defineConfig } from 'vite';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+
+import {
+  buildSitemapXml,
+  getSitemapRoutes,
+  normalizeSiteUrl,
+  withSitemapEntry,
+} from './src/lib/sitemap';
 
 /**
  * Development-server network posture (Phase 01.1 hardening):
@@ -28,9 +39,45 @@ function getAllowedHosts(): string[] {
 const devHost = process.env['DEV_SERVER_HOST']?.trim() || 'localhost';
 const allowedHosts = getAllowedHosts();
 
+/**
+ * Writes dist/sitemap.xml and appends a Sitemap line to dist/robots.txt
+ * after the bundle is on disk — but only when VITE_SITE_URL is set
+ * (the production origin). Without a configured domain nothing is
+ * emitted: a sitemap full of invented URLs would be worse than none.
+ * Routes come from the central registry (src/app/routes.ts), so the
+ * sitemap cannot drift from the router.
+ */
+function sitemapAndRobots(): Plugin {
+  return {
+    name: 'sitemap-and-robots',
+    apply: 'build',
+    closeBundle() {
+      const siteUrl = normalizeSiteUrl(process.env['VITE_SITE_URL']);
+      if (!siteUrl) {
+        console.log(
+          '[sitemap] VITE_SITE_URL not set — skipping sitemap.xml/robots.txt Sitemap line',
+        );
+        return;
+      }
+
+      const distDir = fileURLToPath(new URL('./dist', import.meta.url));
+      writeFileSync(resolve(distDir, 'sitemap.xml'), buildSitemapXml(siteUrl));
+
+      const robotsPath = resolve(distDir, 'robots.txt');
+      if (existsSync(robotsPath)) {
+        writeFileSync(robotsPath, withSitemapEntry(readFileSync(robotsPath, 'utf8'), siteUrl));
+      }
+
+      console.log(
+        `[sitemap] wrote sitemap.xml (${getSitemapRoutes().length} routes) and robots.txt Sitemap line for ${siteUrl}`,
+      );
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), sitemapAndRobots()],
   server: {
     host: devHost,
     port: 5173,
