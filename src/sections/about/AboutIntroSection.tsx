@@ -1,7 +1,7 @@
 import { Section } from '../../components/layout/Section';
 import { Card } from '../../components/ui/Card';
 import { FadeIn } from '../home/FadeIn';
-import portraitFallback from '../../assets/shubham_1.png';
+import portraitFallback from '../../assets/shubham_1-1024.jpg';
 import portrait640 from '../../assets/shubham_1-640.webp';
 import portrait1024 from '../../assets/shubham_1-1024.webp';
 
@@ -26,8 +26,8 @@ const facts = [
 export function AboutIntroSection() {
   return (
     <Section spacing="lg" containerSize="xl" aria-labelledby="about-title">
-      <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-        <FadeIn className="lg:col-span-7">
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <FadeIn className="min-w-0 lg:col-span-7">
           <p className="flex items-center gap-3 font-mono text-overline text-accent uppercase">
             <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
             About
@@ -52,7 +52,7 @@ export function AboutIntroSection() {
           </div>
         </FadeIn>
 
-        <FadeIn delay={0.15} className="lg:col-span-5">
+        <FadeIn delay={0.15} className="min-w-0 lg:col-span-5">
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
             <div aria-hidden="true" className="ds-glow absolute inset-0" />
             <div className="relative z-raised space-y-6">
@@ -65,10 +65,12 @@ export function AboutIntroSection() {
                   />
                   <img
                     src={portraitFallback}
-                    alt="Portrait of Shubham Maurya wearing glasses and a rust-orange t-shirt against a dark background"
+                    alt="Portrait of Shubham Maurya"
+                    width={1024}
+                    height={1024}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/3] w-full object-cover object-top"
+                    className="aspect-[1/1] w-full object-cover object-top"
                   />
                 </picture>
               </Card>
@@ -80,12 +82,12 @@ export function AboutIntroSection() {
                   {facts.map((fact) => (
                     <div
                       key={fact.label}
-                      className="flex items-baseline justify-between gap-6 border-b border-line/60 py-3.5 last:border-b-0 last:pb-0"
+                      className="flex flex-col gap-1 border-b border-line/60 py-3.5 last:border-b-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                     >
                       <dt className="shrink-0 font-mono text-caption tracking-[0.14em] text-foreground-secondary uppercase">
                         {fact.label}
                       </dt>
-                      <dd className="text-right font-medium text-foreground-primary">
+                      <dd className="min-w-0 font-medium text-foreground-primary sm:text-right">
                         {fact.value}
                       </dd>
                     </div>
