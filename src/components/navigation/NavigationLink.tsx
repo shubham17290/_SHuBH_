@@ -17,7 +17,7 @@ export interface NavigationLinkProps {
 
 const baseStyles: Record<NavigationLinkVariant, string> = {
   desktop:
-    'group relative inline-flex items-center px-3 py-2 text-body-sm font-medium text-foreground-secondary transition-colors duration-base ease-standard hover:text-foreground-primary',
+    'group relative inline-flex min-h-11 items-center px-3 py-2 text-body-sm font-medium text-foreground-secondary transition-colors duration-base ease-standard hover:text-foreground-primary',
   mobile:
     'flex min-h-11 items-center justify-between gap-3 rounded-lg px-4 py-3 font-display text-h4 text-foreground-secondary transition-colors duration-base ease-standard hover:bg-accent/10 hover:text-foreground-primary',
 };
