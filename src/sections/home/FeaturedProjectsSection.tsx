@@ -10,7 +10,7 @@ import { FadeIn } from './FadeIn';
 import { SectionHeading } from './SectionHeading';
 
 const sectionLinkClassName =
-  'group inline-flex items-center gap-2 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary';
+  'group inline-flex min-h-11 items-center gap-2 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4';
 
 /**
  * Home featured-projects preview (Phase 05-C).
@@ -20,14 +20,32 @@ const sectionLinkClassName =
  * while no featured entries exist — nothing is invented.
  */
 export function FeaturedProjectsSection() {
-  const featured = projects.filter((project) => project.featured).slice(0, 4);
+  // Show the strongest proof first: projects with a live demo, then
+  // completed work, then any other linked project — registry order
+  // breaks ties. (Previously the first four registry entries won,
+  // which happened to be four in-progress projects with no links.)
+  const featured = projects
+    .filter((project) => project.featured)
+    .map((project, index) => ({ project, index }))
+    .sort((a, b) => {
+      const rank = (entry: (typeof a)) => {
+        const links = entry.project.links ?? [];
+        const hasLiveDemo = links.some((link) => /live/i.test(link.label));
+        const hasLinks = links.length > 0;
+        const isCompleted = entry.project.status === 'completed';
+        return (hasLiveDemo ? 0 : hasLinks ? 1 : 2) * 10 + (isCompleted ? 0 : 1);
+      };
+      return rank(a) - rank(b) || a.index - b.index;
+    })
+    .slice(0, 4)
+    .map((entry) => entry.project);
 
   return (
     <Section spacing="lg" containerSize="xl" aria-labelledby="featured-projects-heading">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
           eyebrow="02 — Featured work"
-          title="Selected projects"
+          title="Selected Projects"
           headingId="featured-projects-heading"
         />
         <FadeIn delay={0.1}>
@@ -47,12 +65,11 @@ export function FeaturedProjectsSection() {
             <span className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-card text-accent">
               <FolderOpen aria-hidden="true" className="size-5" />
             </span>
-            <h3 className="mt-5 text-h3">Featured projects will appear here</h3>
+            <h3 className="mt-5 text-h3">Work in progress</h3>
             <p className="mt-3 max-w-xl text-foreground-secondary">
-              This preview is wired to the portfolio&apos;s project registry
-              and currently has no featured entries to show. Projects will
-              be presented here as they are added — the full collection
-              lives on the Projects page.
+              Featured projects will appear here as they are completed.
+              In the meantime, the full collection — with stacks, source
+              code and live demos — lives on the Projects page.
             </p>
           </Card>
         </FadeIn>
@@ -61,11 +78,11 @@ export function FeaturedProjectsSection() {
           {featured.map((project, index) => (
             <li key={project.id}>
               <FadeIn delay={index * 0.08} className="h-full">
-                <Card variant="interactive" padding="lg" className="flex h-full flex-col">
+                <Card variant="interactive" padding="md" className="flex h-full flex-col">
                   <p className="font-mono text-caption tracking-[0.14em] text-foreground-secondary uppercase">
                     {[project.year, project.status].filter(Boolean).join(' · ')}
                   </p>
-                  <h3 className="mt-4 text-h3">{project.title}</h3>
+                  <h3 className="mt-4 text-h4">{project.title}</h3>
                   <p className="mt-3 flex-1 text-foreground-secondary">{project.summary}</p>
                   {project.stack.length > 0 && (
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
@@ -76,6 +93,13 @@ export function FeaturedProjectsSection() {
                           </Badge>
                         </li>
                       ))}
+                      {project.stack.length > 4 && (
+                        <li>
+                          <Badge variant="outline" size="sm">
+                            +{project.stack.length - 4} more
+                          </Badge>
+                        </li>
+                      )}
                     </ul>
                   )}
                   {project.links && project.links.length > 0 && (
@@ -87,6 +111,7 @@ export function FeaturedProjectsSection() {
                             href={link.url}
                             target="_blank"
                             rel="noreferrer"
+                            aria-label={`${link.label} for ${project.title} (opens in new tab)`}
                             className={sectionLinkClassName}
                           >
                             {link.label}
@@ -96,10 +121,10 @@ export function FeaturedProjectsSection() {
                           <Link
                             key={link.label}
                             to={link.url}
+                            aria-label={`${link.label} for ${project.title}`}
                             className={sectionLinkClassName}
                           >
                             {link.label}
-                            <ArrowUpRight aria-hidden="true" className="size-4" />
                           </Link>
                         ),
                       )}
