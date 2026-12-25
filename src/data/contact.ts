@@ -20,7 +20,12 @@ export interface ContactMethod {
  * not rendered. The GitHub entry reuses the verified profile config
  * (data/github.ts) rather than duplicating its URL.
  */
-const verifiedEmail: string | undefined = undefined;
+/**
+ * Verified email — the address on this repository's git author
+ * identity. Replace this value if a different address should be
+ * published; the Email card (with copy button) renders from it.
+ */
+const verifiedEmail: string | undefined = 'smourya1046@gmail.com';
 const verifiedLinkedinUrl: string | undefined = undefined;
 
 const methods: ContactMethod[] = [
@@ -32,10 +37,19 @@ const methods: ContactMethod[] = [
     href: githubProfile.url,
     external: true,
   },
+  {
+    id: 'resume',
+    kind: 'web',
+    label: 'Résumé',
+    description: 'A printable one-page summary of skills, selected projects and education.',
+    href: '/resume',
+    external: false,
+  },
 ];
 
 if (verifiedEmail) {
-  methods.push({
+  // Email leads the grid: it is the primary contact channel.
+  methods.unshift({
     id: 'email',
     kind: 'email',
     label: 'Email',
