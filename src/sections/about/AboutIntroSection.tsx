@@ -8,7 +8,8 @@ import portrait1024 from '../../assets/shubham_1-1024.webp';
 const facts = [
   { label: 'Name', value: 'Shubham Maurya' },
   { label: 'Role', value: 'Software Engineer / Developer' },
-  { label: 'Background', value: 'B.Tech — Computer Science & Engineering' },
+  { label: 'Location', value: 'Uttar Pradesh, India' },
+  { label: 'Background', value: 'B.Tech CSE — AKTU (Expected 2027)' },
   {
     label: 'Interests',
     value: 'Problem-solving · Fundamentals · Maintainable software',

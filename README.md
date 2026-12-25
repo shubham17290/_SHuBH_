@@ -12,10 +12,13 @@ and layout.
 > are verified against the production build. `vercel.json` provides
 > the SPA rewrite and security headers (CSP with no third-party
 > origins — fonts are self-hosted). The site has **not** been
-> deployed — see Deployment below. The projects, skills, education
-> and contact registries are populated with verified entries; the
-> experience and journal registries stay intentionally empty until
-> verified details are supplied.
+> deployed — see Deployment below. The projects, skills, education,
+> experience and contact registries are populated with verified
+> entries (including the IBM PBEL internship, AKTU education and
+> LinkedIn); the journal registry stays intentionally empty until
+> entries are supplied. The downloadable résumé PDF lives at
+> `public/resume.pdf` and is served from `/resume` via the
+> "Download PDF" button — replace that file to update it.
 
 ## Technology Stack
 
@@ -132,6 +135,7 @@ shubham-portfolio/
 │   ├── images/
 │   ├── projects/
 │   ├── robots.txt
+│   ├── resume.pdf            downloadable résumé (linked from /resume)
 │   └── favicon.svg
 ├── src/
 │   ├── app/                  composition root, providers, central router, error boundary

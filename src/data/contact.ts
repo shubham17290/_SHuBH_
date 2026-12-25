@@ -1,14 +1,16 @@
 import { githubProfile } from './github';
 
-export type ContactMethodKind = 'github' | 'email' | 'linkedin' | 'web';
+export type ContactMethodKind = 'github' | 'email' | 'phone' | 'linkedin' | 'web';
 
 export interface ContactMethod {
   id: string;
   kind: ContactMethodKind;
   label: string;
   description: string;
-  /** Destination URL (`mailto:` for email). */
+  /** Destination URL (`mailto:` for email, `tel:` for phone). */
   href: string;
+  /** Optional human-readable value when href is a scheme link (e.g. formatted phone). */
+  display?: string;
   /** External destinations open in a new tab with secure attributes. */
   external: boolean;
 }
@@ -26,9 +28,49 @@ export interface ContactMethod {
  * published; the Email card (with copy button) renders from it.
  */
 const verifiedEmail: string | undefined = 'smourya1046@gmail.com';
-const verifiedLinkedinUrl: string | undefined = undefined;
+/** Verified contact details from the downloadable résumé. */
+const verifiedPhone: string | undefined = '+918737889954';
+const verifiedLinkedinUrl: string | undefined =
+  'https://www.linkedin.com/in/shubham-maurya-99325b380/';
 
-const methods: ContactMethod[] = [
+const methods: ContactMethod[] = [];
+
+if (verifiedEmail) {
+  // Email leads the grid: it is the primary contact channel.
+  methods.push({
+    id: 'email',
+    kind: 'email',
+    label: 'Email',
+    description: 'Direct email for enquiries and opportunities.',
+    href: `mailto:${verifiedEmail}`,
+    external: false,
+  });
+}
+
+if (verifiedPhone) {
+  methods.push({
+    id: 'phone',
+    kind: 'phone',
+    label: 'Phone',
+    description: 'Direct call for time-sensitive enquiries.',
+    href: `tel:${verifiedPhone}`,
+    display: '+91 87378 89954',
+    external: false,
+  });
+}
+
+if (verifiedLinkedinUrl) {
+  methods.push({
+    id: 'linkedin',
+    kind: 'linkedin',
+    label: 'LinkedIn',
+    description: 'Professional profile and career updates.',
+    href: verifiedLinkedinUrl,
+    external: true,
+  });
+}
+
+methods.push(
   {
     id: 'github',
     kind: 'github',
@@ -41,33 +83,11 @@ const methods: ContactMethod[] = [
     id: 'resume',
     kind: 'web',
     label: 'Résumé',
-    description: 'A printable one-page summary of skills, selected projects and education.',
+    description:
+      'A printable summary of experience, skills, selected projects and education.',
     href: '/resume',
     external: false,
   },
-];
-
-if (verifiedEmail) {
-  // Email leads the grid: it is the primary contact channel.
-  methods.unshift({
-    id: 'email',
-    kind: 'email',
-    label: 'Email',
-    description: 'Direct email for enquiries and opportunities.',
-    href: `mailto:${verifiedEmail}`,
-    external: false,
-  });
-}
-
-if (verifiedLinkedinUrl) {
-  methods.push({
-    id: 'linkedin',
-    kind: 'linkedin',
-    label: 'LinkedIn',
-    description: 'Professional profile and career history.',
-    href: verifiedLinkedinUrl,
-    external: true,
-  });
-}
+);
 
 export const contactMethods: readonly ContactMethod[] = methods;

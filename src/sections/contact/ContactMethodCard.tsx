@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Github, Globe, Linkedin, Mail, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Github, Globe, Linkedin, Mail, Phone, type LucideIcon } from 'lucide-react';
 
 import type { ContactMethod, ContactMethodKind } from '../../data/contact';
 import { Card } from '../../components/ui/Card';
@@ -11,6 +11,7 @@ interface ContactMethodCardProps {
 const icons: Record<ContactMethodKind, LucideIcon> = {
   github: Github,
   email: Mail,
+  phone: Phone,
   linkedin: Linkedin,
   web: Globe,
 };
@@ -18,6 +19,7 @@ const icons: Record<ContactMethodKind, LucideIcon> = {
 const linkTexts: Record<ContactMethodKind, string> = {
   github: 'Open GitHub profile',
   email: 'Send email',
+  phone: 'Call',
   linkedin: 'Open LinkedIn profile',
   web: 'View résumé',
 };
@@ -70,6 +72,8 @@ export function ContactMethodCard({ method }: ContactMethodCardProps) {
     ? `${linkText} — ${method.label} (opens in new tab)`
     : `${linkText} — ${method.label}`;
   const emailAddress = method.kind === 'email' ? method.href.replace(/^mailto:/, '') : null;
+  const phoneNumber = method.kind === 'phone' ? method.href.replace(/^tel:/, '') : null;
+  const displayValue = emailAddress ?? method.display ?? phoneNumber;
 
   // Clear the pending "Copied" reset when the card unmounts, so no
   // state update fires on a dead component.
@@ -109,9 +113,9 @@ export function ContactMethodCard({ method }: ContactMethodCardProps) {
       </span>
       <h3 className="mt-5 text-h3">{method.label}</h3>
       <p className="mt-3 text-foreground-secondary">{method.description}</p>
-      {emailAddress && (
+      {displayValue && (
         <p className="mt-4 font-mono text-body-sm text-foreground-primary [overflow-wrap:anywhere]">
-          {emailAddress}
+          {displayValue}
         </p>
       )}
       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">

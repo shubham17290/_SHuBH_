@@ -33,7 +33,7 @@ export function ExperienceTimelineSection() {
           eyebrow="01 — Experience"
           title="Professional experience"
           headingId="experience-timeline-heading"
-          description="Roles and organizations, most recent first. Formal roles will be listed here as they are added."
+          description="Roles and organizations, most recent first."
         />
       </FadeIn>
 
@@ -81,21 +81,34 @@ export function ExperienceTimelineSection() {
                   <span className="size-1.5 rounded-full bg-accent" />
                 </span>
 
-                <p className="font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
-                  <time dateTime={entry.startDate}>
-                    {formatMonthYear(entry.startDate)}
-                  </time>
-                  {' — '}
-                  {entry.endDate ? (
-                    <time dateTime={entry.endDate}>
-                      {formatMonthYear(entry.endDate)}
-                    </time>
-                  ) : (
-                    'Present'
-                  )}
-                  {entry.location && <> · {entry.location}</>}
-                  {entry.employmentType && <> · {entry.employmentType}</>}
-                </p>
+                {(entry.startDate || entry.location || entry.employmentType) && (
+                  <p className="font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
+                    {entry.startDate && (
+                      <>
+                        <time dateTime={entry.startDate}>
+                          {formatMonthYear(entry.startDate)}
+                        </time>
+                        {' — '}
+                        {entry.endDate ? (
+                          <time dateTime={entry.endDate}>
+                            {formatMonthYear(entry.endDate)}
+                          </time>
+                        ) : (
+                          'Present'
+                        )}
+                      </>
+                    )}
+                    {entry.location && (
+                      <>{entry.startDate ? ' · ' : ''}{entry.location}</>
+                    )}
+                    {entry.employmentType && (
+                      <>
+                        {entry.startDate || entry.location ? ' · ' : ''}
+                        {entry.employmentType}
+                      </>
+                    )}
+                  </p>
+                )}
 
                 <h3 className="mt-2.5 text-h3">{entry.role}</h3>
                 <p className="mt-1.5 font-semibold text-accent">{entry.company}</p>

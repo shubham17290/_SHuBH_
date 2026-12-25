@@ -24,6 +24,8 @@ export const projects: readonly Project[] = [
       'Express',
       'PostgreSQL',
       'Prisma',
+      'Vitest',
+      'Playwright',
     ],
     status: 'in-progress',
     featured: true,

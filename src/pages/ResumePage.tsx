@@ -1,10 +1,12 @@
-import { ArrowUpRight, Printer } from 'lucide-react';
+import { ArrowUpRight, Check, Download, Printer } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 
 import { contactMethods } from '../data/contact';
 import { education } from '../data/education';
+import { experience } from '../data/experience';
 import { githubProfile } from '../data/github';
 import { projects } from '../data/projects';
+import { resumeDownload } from '../data/resume';
 import { skillCategories, skills } from '../data/skills';
 import { FadeIn } from '../sections/home/FadeIn';
 import { Section } from '../components/layout/Section';
@@ -64,7 +66,15 @@ export function ResumePage() {
               <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
             </a>
           </p>
-          <p className="mt-4 print:hidden">
+          <p className="mt-4 flex flex-wrap gap-3 print:hidden">
+            <a
+              href={resumeDownload.path}
+              download={resumeDownload.filename}
+              className={getButtonClassName('primary', 'md')}
+            >
+              <Download aria-hidden="true" />
+              Download PDF
+            </a>
             <button
               type="button"
               onClick={() => window.print()}
@@ -77,7 +87,56 @@ export function ResumePage() {
         </FadeIn>
       </Section>
 
-      <Section variant="secondary" spacing="md" containerSize="lg" aria-labelledby="resume-skills-heading">
+      <Section
+        variant="secondary"
+        spacing="md"
+        containerSize="lg"
+        aria-labelledby="resume-experience-heading"
+      >
+        <FadeIn>
+          <p className="font-mono text-overline text-accent uppercase">Experience</p>
+          <h2 id="resume-experience-heading" className="mt-4 text-h2">
+            Experience
+          </h2>
+        </FadeIn>
+        <ul className="mt-10 space-y-4">
+          {experience.map((entry) => (
+            <li key={entry.id}>
+              <FadeIn>
+                <Card padding="md">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-h4">{entry.role}</h3>
+                    <p className="font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
+                      {[
+                        entry.company,
+                        entry.employmentType,
+                        entry.startDate
+                          ? formatDateRange(entry.startDate, entry.endDate ?? null)
+                          : undefined,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                  </div>
+                  <p className="mt-2 max-w-3xl text-foreground-secondary">{entry.summary}</p>
+                  {entry.highlights && entry.highlights.length > 0 && (
+                    <ul className="mt-3 space-y-2">
+                      {entry.highlights.map((highlight) => (
+                        <li key={highlight} className="flex gap-2.5 text-foreground-secondary">
+                          <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent" />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Card>
+              </FadeIn>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section spacing="md" containerSize="lg" aria-labelledby="resume-skills-heading">
         <FadeIn>
           <p className="font-mono text-overline text-accent uppercase">Skills</p>
           <h2 id="resume-skills-heading" className="mt-4 text-h2">
@@ -104,7 +163,7 @@ export function ResumePage() {
         </div>
       </Section>
 
-      <Section spacing="md" containerSize="lg" aria-labelledby="resume-projects-heading">
+      <Section variant="secondary" spacing="md" containerSize="lg" aria-labelledby="resume-projects-heading">
         <FadeIn>
           <p className="font-mono text-overline text-accent uppercase">Projects</p>
           <h2 id="resume-projects-heading" className="mt-4 text-h2">
@@ -158,7 +217,7 @@ export function ResumePage() {
         </ul>
       </Section>
 
-      <Section variant="secondary" spacing="md" containerSize="lg" aria-labelledby="resume-education-heading">
+      <Section spacing="md" containerSize="lg" aria-labelledby="resume-education-heading">
         <FadeIn>
           <p className="font-mono text-overline text-accent uppercase">Education</p>
           <h2 id="resume-education-heading" className="mt-4 text-h2">

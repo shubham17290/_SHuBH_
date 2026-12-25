@@ -92,10 +92,12 @@ export const skills: readonly Skill[] = [
   skill('bytetrack', 'ByteTrack', 'ai-ml'),
   skill('botsort', 'BoT-SORT', 'ai-ml'),
 
-  // Tools & Quality — from ChronosMatch, FitXGuide, PinGo,
+  // Tools & Quality — from PREPForge, ChronosMatch, FitXGuide, PinGo,
   // AI Telegram Assistant stacks.
   skill('docker', 'Docker', 'tools'),
   skill('pytest', 'pytest', 'tools'),
+  skill('vitest', 'Vitest', 'tools'),
+  skill('playwright', 'Playwright', 'tools'),
   skill('zod', 'Zod', 'tools'),
   skill('joi', 'Joi', 'tools'),
 ];

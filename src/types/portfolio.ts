@@ -64,10 +64,10 @@ export interface ExperienceItem {
   location?: string;
   /** e.g. Full-time, Part-time, Contract — as recorded in the registry */
   employmentType?: string;
-  /** ISO date (YYYY-MM-DD) */
-  startDate: string;
-  /** ISO date, or null for a current role */
-  endDate: string | null;
+  /** ISO date (YYYY-MM-DD); omitted when not provided. */
+  startDate?: string;
+  /** ISO date, or null for a current role; omitted when not provided. */
+  endDate?: string | null;
   summary: string;
   highlights?: readonly string[];
   technologies?: readonly string[];

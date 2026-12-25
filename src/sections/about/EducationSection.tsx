@@ -14,11 +14,11 @@ import { FadeIn } from '../home/FadeIn';
 /**
  * Education section (Phase 06-C; reused by the Experience page in
  * Phase 08 — one implementation, one registry, no duplicated content).
- * Renders entries exclusively from the typed education registry. The
- * registry holds the verified qualification only (institution, dates
- * and grades were never provided, so those fields stay unset and are
- * not rendered); with an empty registry a designed empty state shows
- * instead and nothing is fabricated.
+ * Renders entries exclusively from the typed education registry
+ * (qualification, institution, expected graduation and CGPA — sourced
+ * from the downloadable résumé); nothing is fabricated beyond the
+ * registry. With an empty registry a designed empty state shows
+ * instead.
  */
 export function EducationSection() {
   return (
