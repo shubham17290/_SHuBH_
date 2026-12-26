@@ -6,6 +6,7 @@ import { Section } from '../../components/layout/Section';
 import { Card } from '../../components/ui/Card';
 import { getButtonClassName } from '../../components/ui/buttonStyles';
 import { profile } from '../../data/profile';
+import { resumeDownload } from '../../data/resume';
 import { FadeIn } from './FadeIn';
 import portraitFallback from '../../assets/shubham_1-1024.jpg';
 import portrait640 from '../../assets/shubham_1-640.webp';
@@ -33,6 +34,13 @@ export function HeroSection() {
             production full-stack web apps and applied AI systems across React,
             Next.js, Node.js, TypeScript, Python, and Supabase.
           </p>
+          <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-card px-4 py-2 font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full bg-emerald-400 motion-safe:animate-pulse"
+            />
+            Open to Full-Stack / AI Internships · {profile.availability}
+          </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
               to={ROUTES.projects}
@@ -42,8 +50,8 @@ export function HeroSection() {
               <ArrowRight aria-hidden="true" />
             </Link>
             <a
-              href="/resume/Shubham_Maurya_Resume.pdf"
-              download="Shubham_Maurya_Resume.pdf"
+              href={resumeDownload.path}
+              download={resumeDownload.filename}
               className={`${getButtonClassName('outline', 'lg')} w-full sm:w-auto`}
             >
               <Download aria-hidden="true" />
