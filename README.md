@@ -11,12 +11,15 @@ and layout.
 > same suite runs in CI on GitHub). All routes and SPA deep-linking
 > are verified against the production build. `vercel.json` provides
 > the SPA rewrite and security headers (CSP with no third-party
-> origins — fonts are self-hosted). The projects, skills, experience,
-> education, certifications, profile, and contact registries are
-> populated with verified entries, and `/resume` offers downloadable
-> 1-page A4 ATS PDFs (Full Stack & Software/AI), plain-text ATS copy,
-> and a print-ready view. The journal registry stays intentionally
-> empty until verified articles are supplied.
+> origins — fonts are self-hosted). The site is deployed on Vercel at
+> https://shubham-portfolio-rho-six.vercel.app (`main` auto-deploys;
+> `VITE_SITE_URL` is configured, so canonical URLs, `sitemap.xml` and
+> the `robots.txt` Sitemap line are emitted) — see Deployment below.
+> The projects, skills, experience, education, certifications, profile,
+> and contact registries are populated with verified entries, and
+> `/resume` offers downloadable 1-page A4 ATS PDFs (Full Stack &
+> Software/AI at `/resume.pdf` and under `/resume/`), plain-text ATS
+> copy, and a print-ready view.
 
 ## Technology Stack
 

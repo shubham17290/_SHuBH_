@@ -309,7 +309,11 @@ export function ResumePage() {
         </FadeIn>
         <ul className="mt-8 space-y-8">
           {experience.map((entry) => {
-            const dateText = entry.dateLabel ?? formatDateRange(entry.startDate, entry.endDate);
+            const dateText =
+              entry.dateLabel ??
+              (entry.startDate
+                ? formatDateRange(entry.startDate, entry.endDate ?? null)
+                : undefined);
             return (
               <li
                 key={entry.id}

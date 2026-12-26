@@ -76,7 +76,9 @@ export function buildAtsPlainText(source: ResumeSourceData = defaultResumeSource
   if (exps.length > 0) {
     lines.push('', 'EXPERIENCE');
     for (const exp of exps) {
-      const dateText = exp.dateLabel ?? formatDateRange(exp.startDate, exp.endDate);
+      const dateText =
+        exp.dateLabel ??
+        (exp.startDate ? formatDateRange(exp.startDate, exp.endDate ?? null) : undefined);
       const meta = [exp.company, exp.location, dateText].filter(Boolean).join(' | ');
       lines.push(`${exp.role} | ${meta}`);
       for (const h of exp.highlights ?? []) {

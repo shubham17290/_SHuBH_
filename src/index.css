@@ -77,6 +77,18 @@
       line-height: 1.35 !important;
     }
 
+    /* Compact printed output: tokenised screen padding is too generous
+       for paper, and list rows (project/education cards) must never
+       split across a page boundary. */
+    main > section {
+      padding-top: 1.25rem !important;
+      padding-bottom: 1.25rem !important;
+    }
+
+    main li {
+      break-inside: avoid;
+    }
+
     *,
     *::before,
     *::after {
@@ -85,6 +97,9 @@
       box-shadow: none !important;
       text-shadow: none !important;
       background-color: transparent !important;
+      /* Gradient backgrounds (e.g. the ambient shell on AppLayout) survive
+         background-color: transparent and otherwise print dark-on-dark. */
+      background-image: none !important;
       color: #111 !important;
       border-color: #bbb !important;
     }

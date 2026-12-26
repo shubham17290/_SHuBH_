@@ -101,7 +101,8 @@ export const skills: readonly Skill[] = [
   skill('yolov8', 'YOLOv8', 'ai-ml'),
   skill('opencv', 'OpenCV', 'ai-ml'),
 
-  // Tools & Core CS
+  // Tools & Quality — from PREPForge and the other verified project
+  // stacks (actual test tooling used: Vitest, Playwright, pytest).
   skill('git', 'Git', 'tools'),
   skill('github', 'GitHub', 'tools'),
   skill('docker', 'Docker', 'tools'),
@@ -109,7 +110,10 @@ export const skills: readonly Skill[] = [
   skill('postman', 'Postman', 'tools'),
   skill('linux', 'Linux', 'tools'),
   skill('vitest', 'Vitest', 'tools'),
+  skill('playwright', 'Playwright', 'tools'),
   skill('pytest', 'pytest', 'tools'),
+  skill('zod', 'Zod', 'tools'),
+  skill('joi', 'Joi', 'tools'),
   skill('dsa', 'Data Structures & Algorithms', 'tools'),
   skill('oop', 'OOP', 'tools'),
   skill('dbms', 'DBMS', 'tools'),
