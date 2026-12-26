@@ -5,6 +5,16 @@ frontend-only application. The visual direction is a **Luxury + Technical
 Hybrid**: deep, dark crimson tones paired with precise, technical typography
 and layout.
 
+[![CI](https://img.shields.io/github/actions/workflow/status/shubham17290/_SHuBH_/ci.yml?branch=main&label=CI)](https://github.com/shubham17290/_SHuBH_/actions)
+[![Live Site](https://img.shields.io/badge/Live-Demo-680311)](https://shubham-portfolio-rho-six.vercel.app)
+[![React](https://img.shields.io/badge/React-18.3-160000)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF)](https://vite.dev)
+
+<img src="public/og-image.png" alt="Shubham Maurya portfolio — preview" width="720" />
+
+**Live:** https://shubham-portfolio-rho-six.vercel.app
+
 > **Current status — Phase 12 (Final QA & Deployment Preparation):**
 > All pages are implemented and production-verified (clean
 > `npm ci`, typecheck, lint, unit tests, build — all green; the
@@ -19,7 +29,9 @@ and layout.
 > and contact registries are populated with verified entries, and
 > `/resume` offers downloadable 1-page A4 ATS PDFs (Full Stack &
 > Software/AI at `/resume.pdf` and under `/resume/`), plain-text ATS
-> copy, and a print-ready view.
+> copy, and a print-ready view. The journal publishes three articles
+> drawn from verified project work (Supabase RLS in ORB OS, BlogSpace
+> testing, and NewsGuard AI).
 
 ## Technology Stack
 
