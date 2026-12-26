@@ -15,6 +15,7 @@ import { education } from '../data/education';
 import { experience } from '../data/experience';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
+import { fullStackResume, softwareAiResume } from '../data/resume';
 import { skillCategories, skills } from '../data/skills';
 import { FadeIn } from '../sections/home/FadeIn';
 import { Section } from '../components/layout/Section';
@@ -172,20 +173,20 @@ export function ResumePage() {
           {/* Action Toolbar (hidden when printing) */}
           <div className="mt-8 flex flex-wrap gap-3 print:hidden">
             <a
-              href="/resume/Shubham_Maurya_Full_Stack_Developer_Resume.pdf"
-              download="Shubham_Maurya_Full_Stack_Developer_Resume.pdf"
+              href={fullStackResume.path}
+              download={fullStackResume.filename}
               className={getButtonClassName('primary', 'md')}
             >
               <Download aria-hidden="true" />
-              Full Stack PDF (A4)
+              {fullStackResume.label}
             </a>
             <a
-              href="/resume/Shubham_Maurya_Software_AI_Developer_Resume.pdf"
-              download="Shubham_Maurya_Software_AI_Developer_Resume.pdf"
+              href={softwareAiResume.path}
+              download={softwareAiResume.filename}
               className={getButtonClassName('outline', 'md')}
             >
               <Download aria-hidden="true" />
-              Software / AI PDF (A4)
+              {softwareAiResume.label}
             </a>
             <button
               type="button"

@@ -12,4 +12,9 @@ export {
   type ContactMethod,
   type ContactMethodKind,
 } from './contact';
-export { resumeDownload } from './resume';
+export {
+  resumeDownload,
+  fullStackResume,
+  softwareAiResume,
+  resumeVariants,
+} from './resume';
