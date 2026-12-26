@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
+import { useId, useState } from 'react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { formatFullDate } from '../../lib/dates';
@@ -21,8 +22,11 @@ const linkClassName =
  * with a descriptive label; internal routes use the router.
  */
 export function JournalEntryCard({ entry }: JournalEntryCardProps) {
+  const [expanded, setExpanded] = useState(false);
+  const bodyId = useId();
   const tags = entry.tags.map((tag) => tag.trim()).filter(Boolean);
   const isExternal = entry.url?.startsWith('http') ?? false;
+  const hasBody = (entry.body?.length ?? 0) > 0;
 
   return (
     <Card variant="interactive" padding="lg" className="flex h-full flex-col">
@@ -56,9 +60,27 @@ export function JournalEntryCard({ entry }: JournalEntryCardProps) {
         </ul>
       )}
 
-      {entry.url && (
-        <p className="mt-auto pt-7">
-          {isExternal ? (
+      {(entry.url || hasBody) && (
+        <p className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-7">
+          {hasBody && (
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={bodyId}
+              onClick={() => setExpanded((value) => !value)}
+              className={linkClassName}
+            >
+              {expanded ? 'Show less' : entry.url ? 'Read here' : 'Read article'}
+              <ChevronDown
+                aria-hidden="true"
+                className={`transition-transform duration-base ease-standard ${
+                  expanded ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+          )}
+          {entry.url &&
+            (isExternal ? (
             <a
               href={entry.url}
               target="_blank"
@@ -77,7 +99,7 @@ export function JournalEntryCard({ entry }: JournalEntryCardProps) {
             >
               Read article
             </Link>
-          )}
+            ))}
         </p>
       )}
     </Card>

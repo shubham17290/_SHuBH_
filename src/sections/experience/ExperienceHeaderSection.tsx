@@ -2,9 +2,8 @@ import { Section } from '../../components/layout/Section';
 import { FadeIn } from '../home/FadeIn';
 
 /**
- * Experience page header (Phase 08-A): editorial eyebrow, the exact
- * "Experience" heading, and a concise introduction. No employers,
- * titles, dates, or achievements are asserted here.
+ * Experience page header: editorial eyebrow, the "Experience" heading,
+ * and a concise introduction.
  */
 export function ExperienceHeaderSection() {
   return (
@@ -18,9 +17,9 @@ export function ExperienceHeaderSection() {
           Experience<span className="text-accent">.</span>
         </h1>
         <p className="mt-6 text-body-lg text-foreground-secondary">
-          Roles, education and the work behind them — presented plainly.
-          Project work is covered in depth on the Projects page; this
-          page collects the formal record: experience and education.
+          Internship experience at IBM, academic background at MGIMT (AKTU),
+          and active technical training. Production applications are covered
+          in depth on the Projects page; this page collects the formal record.
         </p>
       </FadeIn>
     </Section>

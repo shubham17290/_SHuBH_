@@ -8,17 +8,13 @@ import { PageSectionHeading } from '../../components/common/PageSectionHeading';
 import { education } from '../../data/education';
 import { formatDateRange } from '../../lib/dates';
 import { Section } from '../../components/layout/Section';
+import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { FadeIn } from '../home/FadeIn';
 
 /**
- * Education section (Phase 06-C; reused by the Experience page in
- * Phase 08 — one implementation, one registry, no duplicated content).
- * Renders entries exclusively from the typed education registry
- * (qualification, institution, expected graduation and CGPA — sourced
- * from the downloadable résumé); nothing is fabricated beyond the
- * registry. With an empty registry a designed empty state shows
- * instead.
+ * Education section — reused by About and Experience pages from the
+ * single typed education registry.
  */
 export function EducationSection() {
   return (
@@ -28,7 +24,7 @@ export function EducationSection() {
           eyebrow="02 — Education"
           title="Education"
           headingId="education-heading"
-          description="My background is in Computer Science and Engineering (B.Tech) — the foundations behind the problem-solving and systems work on this site."
+          description="Bachelor of Technology in Computer Science & Engineering at MGIMT, Lucknow (Dr. A.P.J. Abdul Kalam Technical University — AKTU)."
         />
       </FadeIn>
 
@@ -54,31 +50,62 @@ export function EducationSection() {
       ) : (
         <FadeIn delay={0.1} className="mt-12">
           <ul className="space-y-8">
-            {education.map((entry) => (
-              <li
-                key={entry.id}
-                className="flex flex-col gap-1 border-t border-accent/50 pt-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
-              >
-                <div className="max-w-2xl">
-                  <h3 className="text-h4">{entry.qualification}</h3>
-                  {(entry.institution || entry.fieldOfStudy) && (
-                    <p className="mt-1 font-medium text-foreground-primary">
-                      {entry.institution}
-                      {entry.institution && entry.fieldOfStudy ? ` — ${entry.fieldOfStudy}` : ''}
-                      {!entry.institution && entry.fieldOfStudy}
+            {education.map((entry) => {
+              const degreeTitle = entry.fieldOfStudy
+                ? `${entry.qualification} — ${entry.fieldOfStudy}`
+                : entry.qualification;
+              const dateDisplay =
+                entry.dateLabel ??
+                (entry.startDate ? formatDateRange(entry.startDate, entry.endDate ?? null) : null);
+
+              return (
+                <li
+                  key={entry.id}
+                  className="flex flex-col gap-2 border-t border-accent/50 pt-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                >
+                  <div className="max-w-2xl">
+                    <h3 className="text-h4">{degreeTitle}</h3>
+                    {(entry.institution || entry.university) && (
+                      <p className="mt-1 font-medium text-foreground-primary">
+                        {entry.institution}
+                        {entry.institution && entry.university ? ` · ${entry.university}` : entry.university}
+                      </p>
+                    )}
+                    {entry.grade && (
+                      <p className="mt-2">
+                        <Badge variant="accent" size="sm">
+                          {entry.grade}
+                        </Badge>
+                      </p>
+                    )}
+                    {entry.description && (
+                      <p className="mt-2 text-foreground-secondary">{entry.description}</p>
+                    )}
+                    {entry.coursework && entry.coursework.length > 0 && (
+                      <div className="mt-4">
+                        <p className="font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
+                          Relevant Coursework
+                        </p>
+                        <ul className="mt-2.5 flex flex-wrap gap-2" aria-label="Relevant coursework">
+                          {entry.coursework.map((course) => (
+                            <li key={course}>
+                              <Badge variant="muted" size="sm">
+                                {course}
+                              </Badge>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                  {dateDisplay && (
+                    <p className="shrink-0 font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
+                      {dateDisplay}
                     </p>
                   )}
-                  {entry.description && (
-                    <p className="mt-2 text-foreground-secondary">{entry.description}</p>
-                  )}
-                </div>
-                {entry.startDate && (
-                  <p className="shrink-0 font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
-                    {formatDateRange(entry.startDate, entry.endDate ?? null)}
-                  </p>
-                )}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         </FadeIn>
       )}

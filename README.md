@@ -5,9 +5,19 @@ frontend-only application. The visual direction is a **Luxury + Technical
 Hybrid**: deep, dark crimson tones paired with precise, technical typography
 and layout.
 
+[![CI](https://img.shields.io/github/actions/workflow/status/shubham17290/_SHuBH_/ci.yml?branch=main&label=CI)](https://github.com/shubham17290/_SHuBH_/actions)
+[![Live Site](https://img.shields.io/badge/Live-Demo-680311)](https://shubham-portfolio-rho-six.vercel.app)
+[![React](https://img.shields.io/badge/React-18.3-160000)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF)](https://vite.dev)
+
+<img src="public/og-image.png" alt="Shubham Maurya portfolio — preview" width="720" />
+
+**Live:** https://shubham-portfolio-rho-six.vercel.app
+
 > **Current status — Phase 12 (Final QA & Deployment Preparation):**
-> All eight pages are implemented and production-verified (clean
-> `npm ci`, typecheck, lint, unit tests, build, audit — all green; the
+> All pages are implemented and production-verified (clean
+> `npm ci`, typecheck, lint, unit tests, build — all green; the
 > same suite runs in CI on GitHub). All routes and SPA deep-linking
 > are verified against the production build. `vercel.json` provides
 > the SPA rewrite and security headers (CSP with no third-party
@@ -15,13 +25,13 @@ and layout.
 > https://shubham-portfolio-rho-six.vercel.app (`main` auto-deploys;
 > `VITE_SITE_URL` is configured, so canonical URLs, `sitemap.xml` and
 > the `robots.txt` Sitemap line are emitted) — see Deployment below.
-> The projects, skills, education,
-> experience and contact registries are populated with verified
-> entries (including the IBM PBEL internship, AKTU education and
-> LinkedIn); the journal registry stays intentionally empty until
-> entries are supplied. The downloadable résumé PDF lives at
-> `public/resume.pdf` and is served from `/resume` via the
-> "Download PDF" button — replace that file to update it.
+> The projects, skills, experience, education, certifications, profile,
+> and contact registries are populated with verified entries, and
+> `/resume` offers downloadable 1-page A4 ATS PDFs (Full Stack &
+> Software/AI at `/resume.pdf` and under `/resume/`), plain-text ATS
+> copy, and a print-ready view. The journal publishes three articles
+> drawn from verified project work (Supabase RLS in ORB OS, BlogSpace
+> testing, and NewsGuard AI).
 
 ## Technology Stack
 
@@ -75,11 +85,6 @@ npm run preview
 ```
 
 ## Deployment (Vercel)
-
-**Live:** https://shubham-portfolio-rho-six.vercel.app — the Vercel
-project `shubham-portfolio` is linked to this repository's `main`
-branch, so pushes deploy automatically. `VITE_SITE_URL` is set there
-(Production + Preview) to the production origin.
 
 The project is prepared for Vercel (Vite preset). `vercel.json` in the
 repo root carries the SPA rewrite (client-side routes must serve
@@ -143,7 +148,6 @@ shubham-portfolio/
 │   ├── images/
 │   ├── projects/
 │   ├── robots.txt
-│   ├── resume.pdf            downloadable résumé (linked from /resume)
 │   └── favicon.svg
 ├── src/
 │   ├── app/                  composition root, providers, central router, error boundary

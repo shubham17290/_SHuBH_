@@ -81,29 +81,38 @@ export function ExperienceTimelineSection() {
                   <span className="size-1.5 rounded-full bg-accent" />
                 </span>
 
-                {(entry.startDate || entry.location || entry.employmentType) && (
+                {(entry.dateLabel ||
+                  entry.startDate ||
+                  entry.location ||
+                  entry.employmentType) && (
                   <p className="font-mono text-caption tracking-[0.12em] text-foreground-secondary uppercase">
-                    {entry.startDate && (
-                      <>
-                        <time dateTime={entry.startDate}>
-                          {formatMonthYear(entry.startDate)}
-                        </time>
-                        {' — '}
-                        {entry.endDate ? (
-                          <time dateTime={entry.endDate}>
-                            {formatMonthYear(entry.endDate)}
+                    {entry.dateLabel ??
+                      (entry.startDate && (
+                        <>
+                          <time dateTime={entry.startDate}>
+                            {formatMonthYear(entry.startDate)}
                           </time>
-                        ) : (
-                          'Present'
-                        )}
-                      </>
-                    )}
+                          {' — '}
+                          {entry.endDate ? (
+                            <time dateTime={entry.endDate}>
+                              {formatMonthYear(entry.endDate)}
+                            </time>
+                          ) : (
+                            'Present'
+                          )}
+                        </>
+                      ))}
                     {entry.location && (
-                      <>{entry.startDate ? ' · ' : ''}{entry.location}</>
+                      <>
+                        {entry.dateLabel || entry.startDate ? ' · ' : ''}
+                        {entry.location}
+                      </>
                     )}
                     {entry.employmentType && (
                       <>
-                        {entry.startDate || entry.location ? ' · ' : ''}
+                        {entry.dateLabel || entry.startDate || entry.location
+                          ? ' · '
+                          : ''}
                         {entry.employmentType}
                       </>
                     )}

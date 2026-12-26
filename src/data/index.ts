@@ -1,3 +1,5 @@
+export { profile } from './profile';
+export { certifications } from './certifications';
 export { projects } from './projects';
 export { skillCategories, skills } from './skills';
 export { experience } from './experience';
@@ -10,4 +12,9 @@ export {
   type ContactMethod,
   type ContactMethodKind,
 } from './contact';
-export { resumeDownload } from './resume';
+export {
+  resumeDownload,
+  fullStackResume,
+  softwareAiResume,
+  resumeVariants,
+} from './resume';

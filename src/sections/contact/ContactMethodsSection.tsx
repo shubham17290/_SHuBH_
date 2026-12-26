@@ -2,24 +2,16 @@ import { MailQuestion } from 'lucide-react';
 
 import { PageSectionHeading } from '../../components/common/PageSectionHeading';
 import { contactMethods } from '../../data/contact';
+import { profile } from '../../data/profile';
 import { Section } from '../../components/layout/Section';
 import { Card } from '../../components/ui/Card';
 import { FadeIn } from '../home/FadeIn';
 import { ContactMethodCard } from './ContactMethodCard';
 
 /**
- * Verified contact methods (Phase 10-B/D).
- * Renders one card per method present in the typed contact
- * configuration — unavailable channels are omitted entirely, never
- * shown as fake placeholders. While only the verified GitHub
- * profile exists, a short note explains that additional channels
- * will appear once their details are supplied and verified.
+ * Verified contact methods — renders directly from the typed contact registry.
  */
 export function ContactMethodsSection() {
-  const hasAdditionalChannels = contactMethods.some(
-    (method) => method.kind !== 'github',
-  );
-
   return (
     <Section
       variant="secondary"
@@ -32,7 +24,7 @@ export function ContactMethodsSection() {
           eyebrow="01 — Contact methods"
           title="Ways to reach me"
           headingId="contact-methods-heading"
-          description="Direct channels only — pick whichever suits you best. Email also has a one-tap copy button."
+          description={`${profile.location} · ${profile.availability}. Email and phone include one-tap copy buttons.`}
         />
       </FadeIn>
 
@@ -50,27 +42,15 @@ export function ContactMethodsSection() {
           </Card>
         </FadeIn>
       ) : (
-        <>
-          <FadeIn delay={0.1} className="mt-12">
-            <ul className="grid gap-6 sm:grid-cols-2">
-              {contactMethods.map((method) => (
-                <li key={method.id}>
-                  <ContactMethodCard method={method} />
-                </li>
-              ))}
-            </ul>
-          </FadeIn>
-
-          {!hasAdditionalChannels && (
-            <FadeIn delay={0.15} className="mt-10">
-              <p className="max-w-2xl text-body-sm text-foreground-secondary">
-                Additional contact channels — such as email or LinkedIn —
-                will appear here when verified details are supplied.
-                Until then, GitHub is the way to get in touch.
-              </p>
-            </FadeIn>
-          )}
-        </>
+        <FadeIn delay={0.1} className="mt-12">
+          <ul className="grid gap-6 sm:grid-cols-2">
+            {contactMethods.map((method) => (
+              <li key={method.id}>
+                <ContactMethodCard method={method} />
+              </li>
+            ))}
+          </ul>
+        </FadeIn>
       )}
     </Section>
   );

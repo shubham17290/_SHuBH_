@@ -1,28 +1,25 @@
 import { Section } from '../../components/layout/Section';
 import { Card } from '../../components/ui/Card';
+import { profile } from '../../data/profile';
 import { FadeIn } from '../home/FadeIn';
 import portraitFallback from '../../assets/shubham_1-1024.jpg';
 import portrait640 from '../../assets/shubham_1-640.webp';
 import portrait1024 from '../../assets/shubham_1-1024.webp';
 
 const facts = [
-  { label: 'Name', value: 'Shubham Maurya' },
-  { label: 'Role', value: 'Software Engineer / Developer' },
-  { label: 'Location', value: 'Uttar Pradesh, India' },
-  { label: 'Background', value: 'B.Tech CSE — AKTU (Expected 2027)' },
+  { label: 'Name', value: profile.name },
+  { label: 'Role', value: profile.role },
+  { label: 'Education', value: 'B.Tech CSE — MGIMT, Lucknow (AKTU) · CGPA 8.26/10' },
+  { label: 'Experience', value: 'IBM — AI Virtual Intern (PBEL, Jun – Aug 2026)' },
+  { label: 'Location', value: `${profile.location} (${profile.availability})` },
   {
-    label: 'Interests',
-    value: 'Problem-solving · Fundamentals · Maintainable software',
+    label: 'Focus',
+    value: 'Full Stack Web (React/Next.js/Node.js) · Applied AI/ML · C++ DSA',
   },
 ] as const;
 
 /**
- * About introduction (Phase 06-A; portrait added in Phase 14.1):
- * professional identity plus a factual at-a-glance card. The portrait
- * (`src/assets/shubham_1.png`, shown via responsive WebP derivatives
- * with the original PNG as fallback) sits above the card in the same
- * visual column. Every value shown was provided/verified for this
- * portfolio — no employer, dates, grades, or metrics are asserted.
+ * About introduction: professional identity plus a factual at-a-glance card.
  */
 export function AboutIntroSection() {
   return (
@@ -38,17 +35,16 @@ export function AboutIntroSection() {
           </h1>
           <div className="mt-6 max-w-2xl space-y-4 text-body-lg text-foreground-secondary">
             <p>
-              Hello — I&apos;m Shubham Maurya, a software engineer with a
-              background in Computer Science and Engineering (B.Tech). I
-              build software for the web, with a preference for clean
-              interfaces over whatever happens underneath them.
+              Hello — I&apos;m Shubham Maurya, a B.Tech Computer Science &amp;
+              Engineering undergraduate at MGIMT, Lucknow (AKTU, Expected 2027,
+              CGPA: 8.26/10) and an AI Virtual Intern with IBM&apos;s
+              Project-Based Experiential Learning (PBEL) program.
             </p>
             <p>
-              My interests sit below the surface: how problems decompose,
-              why fundamentals matter when systems grow, and how to keep
-              code maintainable for the next person who touches it. This
-              page is a short record of that mindset — and of the
-              education behind it.
+              I build full-stack web applications and applied AI tools across
+              React.js, Next.js, Vue.js, TypeScript, Node.js, Express.js,
+              Python, Supabase, and PostgreSQL — focusing on clean interfaces,
+              reliable APIs, Row Level Security, and well-tested software.
             </p>
           </div>
         </FadeIn>

@@ -1,0 +1,61 @@
+SHUBHAM MAURYA
+Full Stack Developer Intern | MERN Stack, React.js, Next.js, Node.js, TypeScript
+Location: Kanpur, Uttar Pradesh, India (Open to Remote & Relocation)
+Phone: +91 87378 89954 | Email: smourya1046@gmail.com
+LinkedIn: https://linkedin.com/in/shubham-maurya-99325b380
+GitHub: https://github.com/shubham17290 | LeetCode: https://leetcode.com/u/algoXninja/
+Portfolio: https://shubham-maurya-seven.vercel.app
+
+PROFESSIONAL SUMMARY
+B.Tech Computer Science & Engineering undergraduate (AKTU, Expected 2027, CGPA: 8.26/10) with virtual AI internship experience at IBM and hands-on full-stack expertise across React.js, Next.js, Vue.js, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, and Supabase. Experienced in building and deploying responsive SPAs, RESTful APIs, JWT authentication, Row Level Security (RLS), automated test suites (125+ tests), and LLM-powered features. Seeking a Full Stack Developer Internship to ship reliable production web applications.
+
+TECHNICAL SKILLS
+Languages: JavaScript (ES6+), TypeScript, Python, C++, SQL, HTML5, CSS3
+Frontend & UI: React.js, Next.js, Vue.js, Vuetify, Tailwind CSS, shadcn/ui, Bootstrap 5, Vite, SPAs
+Backend & APIs: Node.js, Express.js, RESTful APIs, FastAPI, Flask, JWT Auth, Supabase Auth & RLS
+Databases: MongoDB, Mongoose ODM, PostgreSQL, Supabase, SQLite, MySQL
+AI / ML & Data: Scikit-learn, Pandas, NumPy, Matplotlib, NLP (TF-IDF), Gemini API, OpenRouter, EDA
+Tools & Core CS: Git, GitHub, Docker, Vercel, Postman, Linux, Vitest, pytest, DSA, OOP, DBMS, OS
+
+EXPERIENCE
+AI / Technical Virtual Intern | IBM — Project-Based Experiential Learning (PBEL) | Remote | Jun 2026 – Aug 2026
+- Completed an Artificial Intelligence virtual internship through IBM's Project-Based Experiential Learning (PBEL) program, applying Python, data analysis, and machine learning to practical engineering tasks.
+- Performed data cleaning, exploratory data analysis (EDA), and data visualization using Python, Pandas, NumPy, and Matplotlib to identify patterns in structured datasets.
+- Built and deployed NewsGuard AI (IBM PBEL Final Project), an NLP fake news detection web app using TF-IDF, Scikit-learn classification, and a Flask backend deployed on Vercel.
+
+PROJECTS
+1. ORB OS — Personal Operating System & Productivity Platform
+   Live: https://orbos-pms-01.vercel.app | GitHub: https://github.com/shubham17290/orbos-pms-01
+   Stack: Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Supabase (PostgreSQL, Auth, RLS), Google Gemini API
+   - Built a full-stack productivity operating system unifying goals, milestones, Kanban tasks, planner & calendar, habit streaks, notes, and insights in one responsive workspace.
+   - Implemented Supabase Auth, PostgreSQL, and Row Level Security (RLS) for multi-user persistence, plus a Google Gemini AI assistant with explicit user approval before saving changes; deployed on Vercel.
+
+2. BlogSpace — Full-Stack Blogging Platform
+   Live: https://blogspace-rouge.vercel.app/ | GitHub: https://github.com/shubham17290/BlogSpace
+   Stack: React, Vite, Node.js, Express.js, Supabase (Auth & PostgreSQL), JWT, Vercel Serverless
+   - Engineered a production full-stack blogging platform pairing a React + Vite frontend with a decoupled Node.js + Express REST API deployed on Vercel Serverless Functions.
+   - Integrated Supabase Auth and PostgreSQL storage with backend JWT verification, local JSON development support, and 125 passing automated tests (91 backend, 34 frontend).
+
+3. StudySync — Full-Stack Student Productivity Web App
+   Live: https://study-sync-app.vercel.app
+   Stack: Vue.js, Vuetify, Node.js, Express.js, MongoDB, Mongoose, JWT, RESTful APIs, Vercel
+   - Developed an end-to-end full-stack study platform with 5+ modular Vue.js and Vuetify utilities: Pomodoro timer, flashcards, notes, calculator, and to-do list.
+   - Engineered Node.js and Express.js RESTful APIs backed by MongoDB and Mongoose schemas for quizzes, goals, study planners, and analytics with stateless JWT auth, deployed on Vercel.
+
+4. NewsGuard AI — Fake News Detection (IBM PBEL Project)
+   Live: https://fake-news-detector-ten-orcin.vercel.app/ | GitHub: https://github.com/shubham17290/NewsGurd
+   Stack: Python, Flask, Scikit-learn, NLP, TF-IDF, NumPy, HTML/CSS/JavaScript
+   - Built an NLP and Machine Learning web application that preprocesses article text, extracts TF-IDF features, and predicts real vs. fake news via a Scikit-learn Logistic Regression model served through Flask on Vercel.
+
+Additional Work: PinGo (https://github.com/shubham17290/PinGo) | Portfolio (https://shubham-maurya-seven.vercel.app) | DSA in C++ (https://shubham17290.github.io/DSA/, 450+ files, 19 chapters)
+
+EDUCATION
+B.Tech in Computer Science & Engineering | 2023 – 2027 (Expected)
+MG Institute of Management & Technology (MGIMT), Lucknow (Dr. A.P.J. Abdul Kalam Technical University — AKTU) | CGPA: 8.26 / 10
+Relevant Coursework: Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks
+
+CERTIFICATIONS & TRAINING
+- AI Virtual Internship (PBEL) — IBM (2026)
+- MERN Stack Development (In Progress) — Apna College (Sigma Batch 12)
+- Data Structures & Algorithms in C++ (In Progress) — Apna College
+- Web Development & Python Programming — CodeWithHarry

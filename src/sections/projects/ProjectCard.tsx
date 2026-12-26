@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
+import { useId, useState } from 'react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { Badge } from '../../components/ui/Badge';
@@ -11,6 +12,28 @@ interface ProjectCardProps {
 
 const linkClassName =
   'inline-flex min-h-11 items-center gap-1.5 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4';
+
+function CaseStudyGroup({
+  title,
+  items,
+}: {
+  title: string;
+  items: readonly string[];
+}) {
+  if (items.length === 0) {
+    return null;
+  }
+  return (
+    <div>
+      <h4 className="font-mono text-overline text-foreground-secondary uppercase">{title}</h4>
+      <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-body-sm text-foreground-secondary">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function formatStatus(status: Project['status']): string | undefined {
   if (!status) {
@@ -53,6 +76,8 @@ function ProjectLinkAnchor({ project, link }: { project: Project; link: ProjectL
  * and omitted rather than invented when absent.
  */
 export function ProjectCard({ project }: ProjectCardProps) {
+  const [caseStudyOpen, setCaseStudyOpen] = useState(false);
+  const caseStudyId = useId();
   const category = project.category?.trim();
   const status = formatStatus(project.status);
   const meta = [category, project.year, status].filter(Boolean).join(' · ');
@@ -113,6 +138,41 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <p className="mt-3 line-clamp-3 text-body-sm text-foreground-secondary">
           {project.description}
         </p>
+      )}
+
+      {project.caseStudy && (
+        <div className="mt-2">
+          <button
+            type="button"
+            aria-expanded={caseStudyOpen}
+            aria-controls={caseStudyId}
+            onClick={() => setCaseStudyOpen((value) => !value)}
+            className={linkClassName}
+          >
+            {caseStudyOpen ? 'Hide case study' : 'Read case study'}
+            <ChevronDown
+              aria-hidden="true"
+              className={`transition-transform duration-base ease-standard ${
+                caseStudyOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+          {caseStudyOpen && (
+            <div id={caseStudyId} className="space-y-5 border-t border-line/60 pt-5">
+              <div>
+                <h4 className="font-mono text-overline text-foreground-secondary uppercase">
+                  The problem
+                </h4>
+                <p className="mt-2.5 text-body-sm text-foreground-secondary">
+                  {project.caseStudy.problem}
+                </p>
+              </div>
+              <CaseStudyGroup title="Architecture" items={project.caseStudy.architecture} />
+              <CaseStudyGroup title="Challenges" items={project.caseStudy.challenges} />
+              <CaseStudyGroup title="Learnings" items={project.caseStudy.learnings} />
+            </div>
+          )}
+        </div>
       )}
 
       {project.stack.length > 0 && (
