@@ -157,6 +157,14 @@ export interface JournalEntry {
   readingTimeMinutes?: number;
   status?: JournalEntryStatus;
   /**
+   * Inline article body (paragraphs), rendered expandably on the
+   * Journal page when present. Entries without a body render as
+   * preview cards only.
+   */
+  body?: readonly string[];
+  /** Short takeaway bullets shown at the end of an inline article. */
+  takeaways?: readonly string[];
+  /**
    * Article destination, when one exists: an absolute external URL
    * (http/https) or a site-relative internal route. Entries without
    * a URL render as unlinked previews — never fabricated (Phase 09).
