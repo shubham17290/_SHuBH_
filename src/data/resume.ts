@@ -3,8 +3,10 @@
  * résumé download on the site.
  *
  * - `resumeDownload` is the canonical root download (`/resume.pdf`,
- *   `public/resume.pdf`). Replacing that file updates the canonical
- *   download with no code change.
+ *   `public/resume.pdf`), kept byte-identical to the Full-Stack
+ *   variant so every résumé entry point presents the same document.
+ *   Replacing that file updates the canonical download with no code
+ *   change (keep the two copies in sync when regenerating).
  * - `fullStackResume` / `softwareAiResume` are the role-tailored
  *   1-page A4 variants under `public/resume/`, offered side by side on
  *   the Résumé page.

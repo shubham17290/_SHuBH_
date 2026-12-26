@@ -100,14 +100,27 @@ export const projects: readonly Project[] = [
     summary:
       'End-to-end full-stack student productivity web application combining modular Vue.js/Vuetify study utilities with a JWT-authenticated Express and MongoDB API.',
     description:
-      'Responsive dashboard featuring 5+ Vue.js and Vuetify utilities — Pomodoro timer, flashcards, notes, calculator, and to-do list — backed by Node.js and Express.js RESTful APIs with Mongoose schemas and stateless JWT authentication.',
+      'Responsive dashboard (GitHub repo: Quest) featuring Vue.js and Vuetify utilities — Pomodoro timer, flashcards, quizzes, planner, notes, calculator, and to-do list, with goal and progress tracking, AI chat, music and weather — backed by Node.js and Express.js RESTful APIs with Mongoose schemas and stateless JWT authentication.',
     category: 'Full-Stack Development',
     role: 'Full-Stack Developer',
     year: 2026,
-    stack: ['Vue 3', 'Vuetify', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT'],
+    stack: [
+      'Vue 3',
+      'Vuetify',
+      'Vuex',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+      'Gemini API',
+    ],
     status: 'completed',
     featured: true,
-    links: [{ label: 'Live Demo', url: 'https://study-sync-app.vercel.app' }],
+    links: [
+      { label: 'Live Demo', url: 'https://study-sync-app.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/shubham17290/Quest' },
+    ],
   },
   {
     id: 'newsguard-ai',
@@ -135,6 +148,7 @@ export const projects: readonly Project[] = [
       { label: 'Live Demo', url: 'https://fake-news-detector-ten-orcin.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/shubham17290/NewsGurd' },
     ],
+    image: '/projects/newsguard-ai.png',
     caseStudy: {
       problem:
         'False news spreads because it is written to be shared, not to be accurate. NewsGuard AI asks a narrow, testable question: can a classical NLP pipeline classify an article as real or fake well enough to serve as a useful first signal?',
@@ -220,28 +234,10 @@ export const projects: readonly Project[] = [
     ],
     status: 'in-progress',
     featured: false,
-  },
-  {
-    id: 'quest',
-    slug: 'quest',
-    title: 'Quest',
-    summary:
-      'A productivity and study companion designed to help users organise learning activities and manage their study workflow.',
-    description:
-      'A study dashboard combining Pomodoro timing, to-do lists, study planning, flashcards, quizzes, goal and progress tracking, study groups, and AI chat assistance.',
-    category: 'Full-Stack Development',
-    stack: [
-      'Vue 3',
-      'Vuetify',
-      'Vuex',
-      'Node.js',
-      'Express',
-      'MongoDB',
-      'JWT',
-      'Gemini API',
+    links: [
+      { label: 'Live Demo', url: 'https://prep-forge-opal.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/shubham17290/PREPForge' },
     ],
-    status: 'in-progress',
-    featured: false,
   },
   {
     id: 'chronosmatch',
