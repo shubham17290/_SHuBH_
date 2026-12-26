@@ -51,6 +51,18 @@ export interface ProjectLink {
   url: string;
 }
 
+/** Deep-dive case study for a project, rendered expandably on its card. */
+export interface ProjectCaseStudy {
+  /** The problem the project set out to solve. */
+  problem: string;
+  /** How the system is built, as short factual bullets. */
+  architecture: readonly string[];
+  /** Hard parts encountered and how they were addressed. */
+  challenges: readonly string[];
+  /** Engineering lessons taken from the work. */
+  learnings: readonly string[];
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -66,6 +78,8 @@ export interface Project {
   status?: ProjectStatus;
   links?: readonly ProjectLink[];
   image?: string;
+  /** Optional case study, rendered expandably when present. */
+  caseStudy?: ProjectCaseStudy;
 }
 
 /* -------------------------------- Skills ------------------------------- */

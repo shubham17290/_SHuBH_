@@ -33,6 +33,26 @@ export const projects: readonly Project[] = [
       { label: 'Live Demo', url: 'https://orbos-pms-01.vercel.app' },
       { label: 'GitHub', url: 'https://github.com/shubham17290/orbos-pms-01' },
     ],
+    caseStudy: {
+      problem:
+        'Productivity tools scatter a person\'s goals, tasks, habits and notes across separate apps — and an AI assistant that can silently write to that data is not trustworthy with it. ORB OS unifies the workspace and keeps the user as the final approver of every AI-suggested change.',
+      architecture: [
+        'Next.js App Router front end in TypeScript with Tailwind CSS and shadcn/ui components',
+        'Supabase PostgreSQL with Auth and Row Level Security policies scoping every row to its owner',
+        'Google Gemini assistant in a human-in-the-loop flow: it proposes changes and nothing persists until the user approves',
+        'One workspace covering goals, milestones, Kanban tasks, planner, habit streaks, notes and insights',
+      ],
+      challenges: [
+        'Preventing cross-user data leakage, addressed by enforcing authorization with Postgres RLS instead of trusting API-layer checks alone',
+        'Making AI assistance genuinely useful while guaranteeing it can never modify user data unapproved',
+        'Keeping a broad surface — tasks, habits, notes, planner — coherent inside a single interface',
+      ],
+      learnings: [
+        'Database-enforced privacy is safer than per-route checks that are easy to forget',
+        'Human-in-the-loop approval is a product feature, not a limitation',
+        'Trust, once lost to a data leak or a silent AI edit, is very hard to win back',
+      ],
+    },
   },
   {
     id: 'blogspace',
@@ -52,6 +72,26 @@ export const projects: readonly Project[] = [
       { label: 'Live Demo', url: 'https://blogspace-rouge.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/shubham17290/BlogSpace' },
     ],
+    caseStudy: {
+      problem:
+        'Most blogging demos are a front end with fake data. BlogSpace set out to be a real decoupled system — separate frontend and API, real authentication, real persistence — that could keep evolving without the two halves silently breaking their contract.',
+      architecture: [
+        'React + Vite frontend, fully decoupled from the API',
+        'Node.js/Express REST API deployed as Vercel Serverless Functions',
+        'Supabase Auth and PostgreSQL persistence, with JWT verification on the backend',
+        'Local JSON development mode for fast, deterministic local work without a hosted database',
+      ],
+      challenges: [
+        'Keeping the frontend/backend contract honest as both sides evolved, protected by 125 passing automated tests (91 backend, 34 frontend)',
+        'Verifying JWTs correctly on serverless functions with no long-lived server session',
+        'Making the serverless API testable end-to-end without depending on shared live state',
+      ],
+      learnings: [
+        'Tests protect the boundary between decoupled parts — that is where they earn their keep',
+        'A deterministic local mode is what makes a suite fast enough to actually run every time',
+        'Passing tests are permission to refactor; failing tests are free debugging',
+      ],
+    },
   },
   {
     id: 'studysync',
@@ -95,6 +135,26 @@ export const projects: readonly Project[] = [
       { label: 'Live Demo', url: 'https://fake-news-detector-ten-orcin.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/shubham17290/NewsGurd' },
     ],
+    caseStudy: {
+      problem:
+        'False news spreads because it is written to be shared, not to be accurate. NewsGuard AI asks a narrow, testable question: can a classical NLP pipeline classify an article as real or fake well enough to serve as a useful first signal?',
+      architecture: [
+        'Text cleaning and normalization preprocessing for news articles',
+        'TF-IDF vectorization turning articles into weighted text features',
+        'Scikit-learn logistic regression classifier for real-vs-fake detection',
+        'Flask backend serving real-time predictions, deployed on Vercel',
+      ],
+      challenges: [
+        'Applying identical preprocessing at training and prediction time — pipeline mismatches are the most common failure mode in projects like this',
+        'Choosing an interpretable model whose output reads as a probability signal rather than a black-box verdict',
+        'Presenting predictions honestly: a signal to pause and verify, never a claim of ground truth',
+      ],
+      learnings: [
+        'TF-IDF rewards words that are distinctive to a document, not merely frequent in it',
+        'The data pipeline matters more than the choice of classifier',
+        'Models learn patterns from training data; honesty about limitations is part of the product',
+      ],
+    },
   },
   {
     id: 'ai-telegram-assistant',
