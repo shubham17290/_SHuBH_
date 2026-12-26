@@ -1,20 +1,19 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { ROUTES } from '../../app/routes';
 import { Section } from '../../components/layout/Section';
 import { Card } from '../../components/ui/Card';
 import { getButtonClassName } from '../../components/ui/buttonStyles';
+import { profile } from '../../data/profile';
 import { FadeIn } from './FadeIn';
 import portraitFallback from '../../assets/shubham_1-1024.jpg';
 import portrait640 from '../../assets/shubham_1-640.webp';
 import portrait1024 from '../../assets/shubham_1-1024.webp';
 
 /**
- * Home hero (Phase 05-A).
- * Identity first, portrait visual (responsive WebP with a compressed
- * JPEG fallback). No employment/availability or experience claims
- * are made — none were provided or verified.
+ * Home hero — identity first, portrait visual (responsive WebP with a
+ * compressed JPEG fallback), grounded strictly in verified profile facts.
  */
 export function HeroSection() {
   return (
@@ -23,15 +22,16 @@ export function HeroSection() {
         <FadeIn className="min-w-0 lg:col-span-7">
           <p className="flex items-center gap-3 font-mono text-overline text-accent uppercase">
             <span aria-hidden="true" className="h-px w-10 shrink-0 bg-accent/70" />
-            <span className="min-w-0">Software Engineer · Developer</span>
+            <span className="min-w-0">{profile.role}</span>
           </p>
           <h1 id="home-hero-title" className="mt-6 text-display">
             Shubham <span className="ds-text-accent-gradient">Maurya</span>
           </h1>
           <p className="mt-6 max-w-xl text-body-lg text-foreground-secondary">
-            I build thoughtful software for the web — turning complex
-            problems into clean interfaces and maintainable systems that
-            people can rely on and enjoy using.
+            B.Tech Computer Science &amp; Engineering undergraduate (MGIMT, AKTU
+            · CGPA {profile.cgpa}) and IBM AI Virtual Intern building
+            production full-stack web apps and applied AI systems across React,
+            Next.js, Node.js, TypeScript, Python, and Supabase.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
@@ -41,6 +41,14 @@ export function HeroSection() {
               Explore Projects
               <ArrowRight aria-hidden="true" />
             </Link>
+            <a
+              href="/resume/Shubham_Maurya_Resume.pdf"
+              download="Shubham_Maurya_Resume.pdf"
+              className={`${getButtonClassName('outline', 'lg')} w-full sm:w-auto`}
+            >
+              <Download aria-hidden="true" />
+              Download Résumé PDF
+            </a>
             <Link
               to={ROUTES.contact}
               className={`${getButtonClassName('outline', 'lg')} w-full sm:w-auto`}
@@ -53,7 +61,7 @@ export function HeroSection() {
               to={ROUTES.resume}
               className="group inline-flex min-h-11 items-center gap-2 text-body-sm font-semibold text-accent transition-colors duration-base ease-standard hover:text-foreground-primary hover:underline hover:underline-offset-4"
             >
-              View résumé
+              View &amp; tailor résumé options
               <ArrowRight
                 aria-hidden="true"
                 className="size-4 transition-transform duration-base ease-standard motion-safe:group-hover:translate-x-0.5"
@@ -87,7 +95,7 @@ export function HeroSection() {
                 />
               </picture>
               <p className="border-t border-line/70 px-5 py-3.5 font-mono text-caption text-foreground-secondary">
-                clean interfaces · maintainable systems · honest software
+                React · Next.js · Node.js · TypeScript · Python · Applied AI
               </p>
             </Card>
           </div>

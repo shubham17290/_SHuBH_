@@ -62,12 +62,19 @@
 
   /* Print/save-as-PDF: the dark theme and scroll-reveal initial states
      (opacity 0 until scrolled into view) must never yield blank or
-     ink-heavy pages — recruiters print portfolios. */
+     ink-heavy pages — recruiters print portfolios and the /resume page. */
   @media print {
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+
     html,
     body {
       background-color: #fff !important;
       color: #111 !important;
+      font-size: 10pt !important;
+      line-height: 1.35 !important;
     }
 
     *,
@@ -79,7 +86,7 @@
       text-shadow: none !important;
       background-color: transparent !important;
       color: #111 !important;
-      border-color: #999 !important;
+      border-color: #bbb !important;
     }
 
     header,
@@ -88,8 +95,29 @@
     }
 
     a {
-      color: #111 !important;
+      color: #7a1b29 !important;
       text-decoration: underline;
+    }
+
+    h1 {
+      font-size: 18pt !important;
+      line-height: 1.15 !important;
+    }
+
+    h2 {
+      font-size: 12pt !important;
+      margin-top: 8pt !important;
+      line-height: 1.2 !important;
+    }
+
+    h3 {
+      font-size: 10.5pt !important;
+      line-height: 1.25 !important;
+    }
+
+    .ds-text-accent-gradient {
+      background-image: none !important;
+      color: #111 !important;
     }
   }
 

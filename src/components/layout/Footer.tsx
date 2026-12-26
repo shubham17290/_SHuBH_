@@ -1,16 +1,14 @@
-import { ArrowUp, Github } from 'lucide-react';
+import { ArrowUp, Github, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { ROUTES } from '../../app/routes';
-import { githubProfile } from '../../data/github';
 import { navigationItems } from '../../data/navigation';
+import { profile } from '../../data/profile';
 import { Container } from './Container';
 
 /**
- * Application footer (every page): brand + copyright, repeat
- * navigation, GitHub/resume links and back-to-top. Previously every
- * page simply ended; the footer closes the page and offers the next
- * action instead of a dead stop.
+ * Application footer (every page): brand + copyright, repeat navigation,
+ * GitHub/LinkedIn/résumé links and back-to-top.
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -29,11 +27,11 @@ export function Footer() {
               Shubham<span aria-hidden="true" className="text-accent">.</span>
             </p>
             <p className="mt-3 max-w-sm text-body-sm text-foreground-secondary">
-              Software Engineer · Developer. Clean interfaces, maintainable
-              systems, honest software.
+              {profile.role} — B.Tech CSE (AKTU · CGPA {profile.cgpa}). Full-stack
+              web applications and applied AI systems.
             </p>
             <p className="mt-4 text-caption text-foreground-secondary">
-              © {year} Shubham Maurya. Built with React, TypeScript &amp; Vite.
+              © {year} {profile.name}. Built with React, TypeScript &amp; Vite.
             </p>
           </div>
 
@@ -61,10 +59,22 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={githubProfile.url}
+                  href={profile.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`GitHub profile of ${githubProfile.username} (opens in new tab)`}
+                  aria-label="Shubham Maurya on LinkedIn (opens in new tab)"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-body-sm font-medium text-foreground-secondary transition-colors duration-base ease-standard hover:text-foreground-primary"
+                >
+                  <Linkedin aria-hidden="true" className="size-4 shrink-0" />
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={profile.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`GitHub profile of ${profile.githubHandle} (opens in new tab)`}
                   className="inline-flex min-h-11 items-center gap-1.5 text-body-sm font-medium text-foreground-secondary transition-colors duration-base ease-standard hover:text-foreground-primary"
                 >
                   <Github aria-hidden="true" className="size-4 shrink-0" />

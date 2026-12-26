@@ -6,16 +6,17 @@ Hybrid**: deep, dark crimson tones paired with precise, technical typography
 and layout.
 
 > **Current status — Phase 12 (Final QA & Deployment Preparation):**
-> All eight pages are implemented and production-verified (clean
-> `npm ci`, typecheck, lint, unit tests, build, audit — all green; the
+> All pages are implemented and production-verified (clean
+> `npm ci`, typecheck, lint, unit tests, build — all green; the
 > same suite runs in CI on GitHub). All routes and SPA deep-linking
 > are verified against the production build. `vercel.json` provides
 > the SPA rewrite and security headers (CSP with no third-party
-> origins — fonts are self-hosted). The site has **not** been
-> deployed — see Deployment below. The projects, skills, education
-> and contact registries are populated with verified entries; the
-> experience and journal registries stay intentionally empty until
-> verified details are supplied.
+> origins — fonts are self-hosted). The projects, skills, experience,
+> education, certifications, profile, and contact registries are
+> populated with verified entries, and `/resume` offers downloadable
+> 1-page A4 ATS PDFs (Full Stack & Software/AI), plain-text ATS copy,
+> and a print-ready view. The journal registry stays intentionally
+> empty until verified articles are supplied.
 
 ## Technology Stack
 

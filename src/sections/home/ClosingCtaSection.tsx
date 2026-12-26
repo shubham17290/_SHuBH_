@@ -8,9 +8,7 @@ import { getButtonClassName } from '../../components/ui/buttonStyles';
 import { FadeIn } from './FadeIn';
 
 /**
- * Home closing invitation (Phase 05-E).
- * Centred, quiet sign-off routing to the existing Contact/Projects
- * destinations — hierarchy flips the hero (contact is primary here).
+ * Home closing invitation — centred sign-off routing to Contact, Résumé, and Projects.
  */
 export function ClosingCtaSection() {
   return (
@@ -23,11 +21,12 @@ export function ClosingCtaSection() {
           04 — Next steps
         </p>
         <h2 id="closing-cta-heading" className="mt-4 text-h2">
-          Let&apos;s build something thoughtful.
+          Open to Internship &amp; Engineering Opportunities.
         </h2>
         <p className="mt-5 text-body-lg text-foreground-secondary">
-          Explore the work, or get in touch to start a conversation —
-          either is a good place to begin.
+          Currently seeking Full Stack, Software Engineering, and AI/ML Developer
+          Internships (Remote or Relocation). Explore the projects, download my
+          résumé, or reach out directly.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
@@ -36,6 +35,12 @@ export function ClosingCtaSection() {
           >
             Get in Touch
             <ArrowRight aria-hidden="true" />
+          </Link>
+          <Link
+            to={ROUTES.resume}
+            className={`${getButtonClassName('outline', 'lg')} w-full sm:w-auto`}
+          >
+            View Résumé
           </Link>
           <Link
             to={ROUTES.projects}

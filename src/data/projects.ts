@@ -1,11 +1,142 @@
 import type { Project } from '../types';
 
 /**
- * Project registry — verified public repositories only.
- * Each entry is backed by a public GitHub URL, and live links are included
- * only where the deployed application was confirmed reachable.
+ * Project registry — verified public repositories and live deployments.
+ * Each original project is backed by a verified GitHub repository, and
+ * live links are included only where the deployed URL was confirmed in
+ * verified project records.
  */
 export const projects: readonly Project[] = [
+  {
+    id: 'orbos',
+    slug: 'orbos',
+    title: 'ORB OS',
+    summary:
+      'Personal Operating System & productivity workspace unifying goals, milestones, Kanban tasks, planner, habit streaks, notes, insights, and a human-in-the-loop Gemini AI assistant.',
+    description:
+      'Full-stack application built with Next.js App Router, TypeScript, Tailwind CSS, and shadcn/ui, backed by Supabase PostgreSQL, Auth, and Row Level Security (RLS). Integrates Google Gemini AI with an explicit user-approval flow so proposed changes never persist without confirmation.',
+    category: 'Full-Stack Development',
+    role: 'Full-Stack Developer',
+    year: 2026,
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Supabase',
+      'PostgreSQL',
+      'Google Gemini API',
+    ],
+    status: 'completed',
+    featured: true,
+    links: [
+      { label: 'Live Demo', url: 'https://orbos-pms-01.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/shubham17290/orbos-pms-01' },
+    ],
+  },
+  {
+    id: 'blogspace',
+    slug: 'blogspace',
+    title: 'BlogSpace',
+    summary:
+      'Production full-stack blogging platform pairing a React + Vite frontend with a decoupled Node.js/Express serverless REST API and 125 passing automated tests.',
+    description:
+      'React and Vite frontend with a decoupled Node.js + Express REST API deployed on Vercel Serverless Functions. Implements Supabase Auth and PostgreSQL persistence with backend JWT verification, local JSON development mode, and 125 passing automated tests (91 backend, 34 frontend).',
+    category: 'Full-Stack Development',
+    role: 'Full-Stack Developer',
+    year: 2026,
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'JWT'],
+    status: 'completed',
+    featured: true,
+    links: [
+      { label: 'Live Demo', url: 'https://blogspace-rouge.vercel.app/' },
+      { label: 'GitHub', url: 'https://github.com/shubham17290/BlogSpace' },
+    ],
+  },
+  {
+    id: 'studysync',
+    slug: 'studysync',
+    title: 'StudySync',
+    summary:
+      'End-to-end full-stack student productivity web application combining modular Vue.js/Vuetify study utilities with a JWT-authenticated Express and MongoDB API.',
+    description:
+      'Responsive dashboard featuring 5+ Vue.js and Vuetify utilities — Pomodoro timer, flashcards, notes, calculator, and to-do list — backed by Node.js and Express.js RESTful APIs with Mongoose schemas and stateless JWT authentication.',
+    category: 'Full-Stack Development',
+    role: 'Full-Stack Developer',
+    year: 2026,
+    stack: ['Vue 3', 'Vuetify', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT'],
+    status: 'completed',
+    featured: true,
+    links: [{ label: 'Live Demo', url: 'https://study-sync-app.vercel.app' }],
+  },
+  {
+    id: 'newsguard-ai',
+    slug: 'newsguard-ai',
+    title: 'NewsGuard AI',
+    summary:
+      'AI-powered fake news detection web application built as the IBM PBEL Final Project using NLP preprocessing, TF-IDF vectorization, and Scikit-learn classification.',
+    description:
+      'Developed as the IBM PBEL Final Project during the IBM AI Virtual Internship. Preprocesses news article text, extracts TF-IDF features, classifies articles as real or fake using a Scikit-learn Logistic Regression model, and serves real-time predictions through Flask on Vercel.',
+    category: 'AI & Machine Learning',
+    role: 'AI / ML Developer (IBM PBEL Final Project)',
+    year: 2026,
+    stack: [
+      'Python',
+      'Flask',
+      'Scikit-learn',
+      'NumPy',
+      'TF-IDF',
+      'Logistic Regression',
+      'JavaScript',
+    ],
+    status: 'completed',
+    featured: true,
+    links: [
+      { label: 'Live Demo', url: 'https://fake-news-detector-ten-orcin.vercel.app/' },
+      { label: 'GitHub', url: 'https://github.com/shubham17290/NewsGurd' },
+    ],
+  },
+  {
+    id: 'ai-telegram-assistant',
+    slug: 'ai-telegram-assistant',
+    title: 'AI Telegram Assistant',
+    summary:
+      'Async Python Telegram bot with streaming LLM responses, persistent SQLAlchemy chat history, per-user rate limiting, spam detection, secret redaction, and Docker support.',
+    description:
+      'Python Telegram bot built with async SQLAlchemy (SQLite/PostgreSQL), multi-turn conversational memory, progressive backoff rate limiting, secret redaction in logs, admin commands, and containerised Docker deployment.',
+    category: 'AI & Machine Learning',
+    role: 'Backend / AI Developer',
+    year: 2026,
+    stack: [
+      'Python',
+      'Telegram Bot API',
+      'SQLAlchemy',
+      'SQLite',
+      'PostgreSQL',
+      'Docker',
+      'OpenAI',
+      'Anthropic',
+    ],
+    status: 'completed',
+    featured: true,
+    links: [{ label: 'GitHub', url: 'https://github.com/shubham17290/AI-TELEGRAM-ASSISTANT' }],
+  },
+  {
+    id: 'pingo',
+    slug: 'pingo',
+    title: 'PinGo',
+    summary:
+      'Travel accommodation discovery and listing platform with full CRUD, Joi validation, MongoDB persistence, and an OpenRouter-backed AI Travel Buddy.',
+    description:
+      'Browse, search, sort, and manage accommodation listings with full CRUD, Joi server-side validation, MongoDB/Mongoose persistence, EJS views, a localStorage wishlist, and an OpenRouter-backed Travel Buddy grounded in real listings.',
+    category: 'Full-Stack Development',
+    role: 'Full-Stack Developer',
+    year: 2025,
+    stack: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'EJS', 'Bootstrap', 'Joi', 'OpenRouter'],
+    status: 'completed',
+    featured: false,
+    links: [{ label: 'GitHub', url: 'https://github.com/shubham17290/PinGo' }],
+  },
   {
     id: 'prepforge',
     slug: 'prepforge',
@@ -26,7 +157,7 @@ export const projects: readonly Project[] = [
       'Prisma',
     ],
     status: 'in-progress',
-    featured: true,
+    featured: false,
   },
   {
     id: 'quest',
@@ -48,7 +179,7 @@ export const projects: readonly Project[] = [
       'Gemini API',
     ],
     status: 'in-progress',
-    featured: true,
+    featured: false,
   },
   {
     id: 'chronosmatch',
@@ -61,7 +192,7 @@ export const projects: readonly Project[] = [
     category: 'Systems Engineering',
     stack: ['Python', 'asyncio', 'FastAPI', 'Redis', 'pytest'],
     status: 'in-progress',
-    featured: true,
+    featured: false,
   },
   {
     id: 'fitxguide',
@@ -84,96 +215,18 @@ export const projects: readonly Project[] = [
       'Zod',
     ],
     status: 'in-progress',
-    featured: true,
-  },
-  {
-    id: 'newsguard-ai',
-    slug: 'newsguard-ai',
-    title: 'NewsGuard AI',
-    summary:
-      'An AI-powered fake news detection application that analyzes news articles using Natural Language Processing and machine learning.',
-    description:
-      'Developed as the IBM PBEL Final Project. Processes article text with NLP preprocessing, TF-IDF feature extraction, and a Logistic Regression classifier to predict whether news is real or fake, served through a Flask web interface.',
-    category: 'AI & Machine Learning',
-    stack: [
-      'Python',
-      'Flask',
-      'Scikit-learn',
-      'NumPy',
-      'TF-IDF',
-      'Logistic Regression',
-      'HTML',
-      'CSS',
-      'JavaScript',
-    ],
-    status: 'completed',
-    featured: true,
-    links: [
-      { label: 'GitHub', url: 'https://github.com/shubham17290/NewsGurd' },
-      { label: 'Live Demo', url: 'https://fake-news-detector-ten-orcin.vercel.app/' },
-    ],
-  },
-  {
-    id: 'blogspace',
-    slug: 'blogspace',
-    title: 'BlogSpace',
-    summary:
-      'A full-stack blogging platform designed for creating, publishing and managing digital content.',
-    description:
-      'React and Vite frontend with a Node.js/Express REST API deployed on Vercel Serverless functions. Uses Supabase Auth and PostgreSQL in production, with JWT verification on the backend.',
-    category: 'Full-Stack Development',
-    stack: ['React', 'Vite', 'Node.js', 'Express', 'Supabase', 'PostgreSQL'],
-    status: 'completed',
-    featured: true,
-    links: [
-      { label: 'GitHub', url: 'https://github.com/shubham17290/BlogSpace' },
-      { label: 'Live Demo', url: 'https://blogspace-rouge.vercel.app/' },
-    ],
-  },
-  {
-    id: 'ai-telegram-assistant',
-    slug: 'ai-telegram-assistant',
-    title: 'AI Telegram Assistant',
-    summary:
-      'An AI-powered Telegram bot supporting conversational memory, persistent chat history and administrative operations.',
-    description:
-      'Python Telegram bot with streaming AI responses, multi-turn context, history persistence, per-user rate limiting, spam detection, secret redaction in logs, and admin commands. Uses async SQLAlchemy with SQLite or PostgreSQL and ships with Docker support.',
-    category: 'AI & Machine Learning',
-    stack: [
-      'Python',
-      'Telegram Bot API',
-      'SQLAlchemy',
-      'SQLite',
-      'PostgreSQL',
-      'Docker',
-      'OpenAI',
-      'Anthropic',
-    ],
-    featured: true,
-    links: [{ label: 'GitHub', url: 'https://github.com/shubham17290/AI-TELEGRAM-ASSISTANT' }],
-  },
-  {
-    id: 'pingo',
-    slug: 'pingo',
-    title: 'PinGo',
-    summary:
-      'A travel accommodation discovery and listing platform with an AI-powered travel assistant.',
-    description:
-      'Browse, search, sort, and manage accommodation listings with full CRUD, Joi server-side validation, MongoDB/Mongoose persistence, EJS views, a localStorage wishlist, and an OpenRouter-backed Travel Buddy grounded in real listings.',
-    category: 'Full-Stack Development',
-    stack: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'EJS', 'Bootstrap', 'Joi', 'OpenRouter'],
-    featured: true,
-    links: [{ label: 'GitHub', url: 'https://github.com/shubham17290/PinGo' }],
+    featured: false,
   },
   {
     id: 'ai-criminal-network-analysis-system',
     slug: 'ai-criminal-network-analysis-system',
-    title: 'AI-Powered Criminal Network Analysis System',
+    title: 'AI-Powered Criminal Network Analysis System (SIH26189 Fork)',
     summary:
-      'An investigative network analysis platform designed to visualize relationships and identify patterns across connected data.',
+      'Collaborative hackathon project exploring graph-based investigative network analysis to visualise relationships across connected data.',
     description:
-      'Smart India Hackathon 2026 (SIH26189) entry, built on the mauryashivi199-ui fork: a FastAPI/NetworkX graph service with sample datasets and a React/Cytoscape.js dashboard for exploring relationship patterns.',
+      'Smart India Hackathon 2026 (SIH26189) collaborative repository based on the mauryashivi199-ui fork: a FastAPI/NetworkX graph service with sample datasets and a React/Cytoscape.js dashboard for exploring relationship patterns.',
     category: 'AI & Machine Learning',
+    role: 'Collaborator (Forked Repository)',
     stack: ['Python', 'FastAPI', 'NetworkX', 'React', 'Vite', 'Cytoscape.js'],
     status: 'in-progress',
     links: [
@@ -186,12 +239,13 @@ export const projects: readonly Project[] = [
   {
     id: 'visionx',
     slug: 'visionx',
-    title: 'VisionX',
+    title: 'VisionX (Collaborative Fork)',
     summary:
-      'A computer vision platform for object detection, multi-object tracking and intelligent visual analytics.',
+      'Computer vision platform (collaborative fork) exploring object detection, multi-object tracking, and visual analytics.',
     description:
-      'Built on the vincenzo-afk/VisionX fork: YOLOv8 inference, ByteTrack/BoT-SORT tracking, region and line-crossing counting, a FastAPI backend with SQLite persistence, and a web operator dashboard.',
+      'Based on the vincenzo-afk/VisionX fork: YOLOv8 inference, ByteTrack/BoT-SORT tracking, region and line-crossing counting, a FastAPI backend with SQLite persistence, and a web operator dashboard.',
     category: 'AI & Machine Learning',
+    role: 'Collaborator (Forked Repository)',
     stack: [
       'Python',
       'FastAPI',
@@ -201,7 +255,7 @@ export const projects: readonly Project[] = [
       'OpenCV',
       'SQLite',
     ],
-    featured: true,
+    featured: false,
     links: [{ label: 'GitHub', url: 'https://github.com/shubham17290/VisionX' }],
   },
 ];

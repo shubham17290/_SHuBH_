@@ -5,10 +5,42 @@
  * - Every entry carries a stable `id`; public pages link by `slug`.
  * - Dates are ISO strings (`YYYY-MM-DD`) so content stays serialisable
  *   and diff-friendly; formatting happens in the UI layer.
- * - Optional fields stay optional — fill only what a later, approved
- *   content phase actually provides. Nothing here invents user data.
+ * - Optional fields stay optional — fill only verified facts.
  */
 import type { RoutePath } from '../app/routes';
+
+/* ------------------------------- Profile ------------------------------ */
+
+export interface ResumeVariant {
+  id: string;
+  label: string;
+  targetAudience: string;
+  description: string;
+  pdfPath: string;
+  format: string;
+}
+
+export interface ProfileData {
+  name: string;
+  role: string;
+  headline: string;
+  summary: string;
+  location: string;
+  availability: string;
+  phone: string;
+  email: string;
+  portfolioUrl: string;
+  githubUrl: string;
+  githubHandle: string;
+  linkedinUrl: string;
+  linkedinLabel: string;
+  leetcodeUrl: string;
+  leetcodeHandle: string;
+  dribbbleUrl: string;
+  cgpa: string;
+  resumeVariants: readonly ResumeVariant[];
+  atsTextPath: string;
+}
 
 /* ------------------------------- Projects ------------------------------ */
 
@@ -68,6 +100,8 @@ export interface ExperienceItem {
   startDate: string;
   /** ISO date, or null for a current role */
   endDate: string | null;
+  /** Optional explicit date label when exact day range or expected range is clearer */
+  dateLabel?: string;
   summary: string;
   highlights?: readonly string[];
   technologies?: readonly string[];
@@ -79,13 +113,31 @@ export interface EducationItem {
   id: string;
   /** Omitted when no institution name has been provided/verified. */
   institution?: string;
+  university?: string;
   qualification: string;
   fieldOfStudy?: string;
+  grade?: string;
+  coursework?: readonly string[];
   /** ISO date (YYYY-MM-DD); omitted when not provided. */
   startDate?: string;
   /** ISO date, null while in progress; omitted when not provided. */
   endDate?: string | null;
+  /** Optional explicit display label (e.g. "2023 — 2027 (Expected)"). */
+  dateLabel?: string;
   description?: string;
+}
+
+/* --------------------------- Certifications ---------------------------- */
+
+export type CertificationStatus = 'completed' | 'in-progress';
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  status: CertificationStatus;
+  year?: string;
+  detail?: string;
 }
 
 /* ------------------------------- Journal ------------------------------- */
