@@ -1,9 +1,28 @@
 {
   "name": "shubham-portfolio",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Shubham Maurya's professional developer portfolio — React, TypeScript, Vite, Tailwind CSS.",
   "type": "module",
+  "author": "Shubham Maurya <smourya1046@gmail.com> (https://github.com/shubham17290)",
+  "license": "MIT",
+  "homepage": "https://shubham-portfolio-rho-six.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubham17290/_SHuBH_.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shubham17290/_SHuBH_/issues"
+  },
+  "keywords": [
+    "portfolio",
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "developer-portfolio",
+    "personal-website"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
