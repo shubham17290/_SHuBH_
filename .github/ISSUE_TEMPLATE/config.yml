@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live portfolio
+    url: https://shubham-portfolio-rho-six.vercel.app
+    about: Visit the deployed site before reporting an issue.
+  - name: Security reports
+    url: https://github.com/shubham17290/_SHuBH_/blob/main/SECURITY.md
+    about: Report vulnerabilities privately — do not open a public issue.
